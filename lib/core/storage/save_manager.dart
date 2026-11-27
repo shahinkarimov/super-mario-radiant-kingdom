@@ -46,11 +46,9 @@ class SaveData {
     this.showTouchControls,
     Map<int, LevelRecord>? levels,
   }) : levels = levels ??
-            {
-              0: LevelRecord(),
-              1: LevelRecord(),
-              2: LevelRecord(),
-            };
+            Map.fromEntries(
+              List.generate(32, (i) => MapEntry(i, LevelRecord())),
+            );
 
   Map<String, dynamic> toJson() => {
         'highScore': highScore,
@@ -64,9 +62,7 @@ class SaveData {
   factory SaveData.fromJson(Map<String, dynamic> json) {
     final rawLevels = json['levels'];
     final parsedLevels = <int, LevelRecord>{
-      0: LevelRecord(),
-      1: LevelRecord(),
-      2: LevelRecord(),
+      for (int i = 0; i < 32; i++) i: LevelRecord(),
     };
     if (rawLevels is Map) {
       for (final entry in rawLevels.entries) {

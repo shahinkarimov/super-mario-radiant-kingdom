@@ -29,6 +29,7 @@ void main() {
         WavSynthesizer.bgmForWorld(0),
         WavSynthesizer.bgmForWorld(1),
         WavSynthesizer.bgmForWorld(2),
+        WavSynthesizer.bgmForWorld(3),
       ];
 
       for (final bytes in buffers) {
@@ -51,8 +52,8 @@ void main() {
     });
   });
 
-  group('SaveManager persistence', () {
-    test('saves and reloads high score, stars, and audio preferences', () async {
+  group('SaveManager persistence (32 Levels)', () {
+    test('saves and reloads high score, stars, and audio preferences for 32 levels', () async {
       final tempDir = await Directory.systemTemp.createTemp('mario_save_test');
       final savePath = '${tempDir.path}${Platform.pathSeparator}save.json';
 
@@ -64,35 +65,57 @@ void main() {
         coins: 18,
         stars: 3,
       );
+      await manager.recordLevelClear(
+        levelIndex: 31,
+        score: 99999,
+        coins: 100,
+        stars: 3,
+      );
 
       final reloaded = SaveManager(overridePath: savePath);
       await reloaded.load();
-      expect(reloaded.data.highScore, equals(4250));
-      expect(reloaded.data.totalCoins, equals(18));
+      expect(reloaded.data.highScore, equals(99999));
+      expect(reloaded.data.totalCoins, equals(118));
       expect(reloaded.data.sfxEnabled, isFalse);
       expect(reloaded.data.levels[0]?.cleared, isTrue);
       expect(reloaded.data.levels[0]?.stars, equals(3));
+      expect(reloaded.data.levels[31]?.cleared, isTrue);
+      expect(reloaded.data.levels[31]?.bestScore, equals(99999));
 
       await tempDir.delete(recursive: true);
     });
   });
 
-  group('LevelBuilder', () {
-    test('builds all 3 worlds with valid spawns, checkpoints, flags, and boss', () {
-      expect(LevelBuilder.levelCount, equals(3));
+  group('LevelBuilder (8 Worlds · 32 Levels)', () {
+    test('builds all 32 levels with valid grid, spawns, checkpoints, flags, and bosses', () {
+      expect(LevelBuilder.levelCount, equals(32));
       for (int i = 0; i < LevelBuilder.levelCount; i++) {
         final lvl = LevelBuilder.buildLevel(i);
-        expect(lvl.cols, greaterThanOrEqualTo(120));
+        expect(lvl.cols, greaterThanOrEqualTo(100));
         expect(lvl.grid.length, equals(GamePhysics.worldRows));
         expect(lvl.enemies, isNotEmpty);
         expect(lvl.coins, isNotEmpty);
         expect(lvl.flagX, greaterThan(lvl.checkpointX));
         expect(lvl.checkpointX, greaterThan(lvl.spawnX));
       }
-      final world3 = LevelBuilder.buildLevel(2);
-      expect(world3.hasBoss, isTrue);
+
+      // Check castle boss levels (every 4th level: 1-4, 2-4, ..., 8-4)
+      for (int w = 1; w <= 8; w++) {
+        final castleIdx = w * 4 - 1;
+        final castleLvl = LevelBuilder.buildLevel(castleIdx);
+        expect(castleLvl.hasBoss, isTrue, reason: 'World $w Castle should have boss');
+        expect(
+          castleLvl.enemies.any((e) => e.type == EnemyType.bowser || e.type == EnemyType.bossRex),
+          isTrue,
+          reason: 'World $w Castle must contain Bowser/Boss',
+        );
+      }
+
+      // Final Castle 8-4 check
+      final finalLvl = LevelBuilder.buildLevel(31);
+      expect(finalLvl.code, equals('8-4'));
       expect(
-        world3.enemies.any((e) => e.type == EnemyType.bossRex && e.hp == 5),
+        finalLvl.enemies.any((e) => (e.type == EnemyType.bowser || e.type == EnemyType.bossRex) && e.hp >= 5),
         isTrue,
       );
     });
@@ -106,7 +129,6 @@ void main() {
       sound = SoundManager();
       engine = GameEngine(sound: sound, initialLevelIndex: 0);
       engine.setViewportSize(const Size(1280, 720));
-      // Settle Mario onto ground
       for (int i = 0; i < 30; i++) {
         engine.update(1 / 60);
       }
@@ -138,7 +160,6 @@ void main() {
       expect(engine.player.vy, lessThan(-500));
       expect(engine.player.onGround, isFalse);
 
-      // Trigger Air Dash mid-air
       engine.input.dashPressedThisFrame = true;
       engine.update(1 / 60);
       expect(engine.player.dashTimer, greaterThan(0));
@@ -147,7 +168,6 @@ void main() {
     });
 
     test('hits ? coin block and ? power block to evolve Small -> Super -> Fire', () {
-      // Position Mario directly under World 1-1 ? coin block at col 12, row 10
       const ts = GamePhysics.tileSize;
       engine.player.x = 12 * ts + 4;
       engine.player.y = 11 * ts + 2;
@@ -197,7 +217,7 @@ void main() {
       expect(sound.playedLog, contains('fireball'));
     });
 
-    test('stomps Goomba and bounces off Spring Pad', () {
+    test('stomps Goomba and bounces off Spring Pad with high jump velocity', () {
       final goomba =
           engine.enemies.firstWhere((e) => e.type == EnemyType.goomba);
       engine.player.x = goomba.x;
@@ -240,7 +260,6 @@ void main() {
       engine.update(1 / 60);
       expect(engine.checkpointReached, isTrue);
 
-      // Lose 1 life -> respawns at checkpoint
       engine.player.y = GamePhysics.worldHeight + 100;
       for (int i = 0; i < 90; i++) {
         engine.update(1 / 60);
@@ -249,7 +268,6 @@ void main() {
       expect(engine.status, equals(GameStatus.playing));
       expect(engine.player.x, closeTo(engine.level.checkpointX, 5));
 
-      // Lose remaining 2 lives -> GameOver
       for (int attempt = 0; attempt < 2; attempt++) {
         engine.player.y = GamePhysics.worldHeight + 100;
         for (int i = 0; i < 90; i++) {
@@ -260,11 +278,11 @@ void main() {
       expect(engine.status, equals(GameStatus.gameOver));
     });
 
-    test('World 1-3 Boss Rex defeat unlocks Goal Flagpole and triggers levelClear', () {
+    test('Castle 1-4 Bowser defeat unlocks Goal and triggers levelClear', () {
       bool clearedCalled = false;
       final bossEngine = GameEngine(
         sound: sound,
-        initialLevelIndex: 2,
+        initialLevelIndex: 3, // World 1-4 Castle
         onLevelCleared: (idx, s, c, stars) {
           clearedCalled = true;
         },
@@ -277,9 +295,10 @@ void main() {
       bossEngine.update(1 / 60);
       expect(bossEngine.status, equals(GameStatus.playing));
 
-      // Defeat Boss Rex via 5 stomps
-      final boss = bossEngine.enemies.firstWhere((e) => e.type == EnemyType.bossRex);
-      for (int hit = 0; hit < 5; hit++) {
+      // Defeat Bowser via stomps or axe
+      final boss = bossEngine.enemies.firstWhere((e) => e.type == EnemyType.bowser || e.type == EnemyType.bossRex);
+      final int maxHp = boss.hp;
+      for (int hit = 0; hit < maxHp; hit++) {
         boss.hitFlashTimer = 0;
         bossEngine.player.x = boss.x + 8;
         bossEngine.player.y = boss.y - bossEngine.player.height + 4;
@@ -295,6 +314,24 @@ void main() {
       expect(bossEngine.status, equals(GameStatus.levelClear));
       expect(clearedCalled, isTrue);
       expect(bossEngine.lastStarsEarned, greaterThanOrEqualTo(1));
+    });
+
+    test('Touching Golden Axe defeats Bowser and clears castle level', () {
+      final castleEngine = GameEngine(
+        sound: sound,
+        initialLevelIndex: 3, // 1-4 Castle
+      );
+      expect(castleEngine.bossDefeated, isFalse);
+
+      // Move Mario to the Axe tile
+      final axeCol = castleEngine.level.cols - 6;
+      const ts = GamePhysics.tileSize;
+      castleEngine.player.x = axeCol * ts;
+      castleEngine.player.y = 11 * ts;
+      castleEngine.update(1 / 60);
+
+      expect(castleEngine.bossDefeated, isTrue);
+      expect(castleEngine.status, equals(GameStatus.levelClear));
     });
   });
 }

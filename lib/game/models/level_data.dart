@@ -36,50 +36,136 @@ class LevelTheme {
     this.hasAurora = false,
   });
 
+  // Original Super Mario Bros bright radiant overworld
   static const LevelTheme sunlitMeadow = LevelTheme(
-    skyTop: Color(0xFF0FA3FF),
-    skyBottom: Color(0xFF8BE9FF),
-    accentGlow: Color(0xFFFFEA59),
-    farHill: Color(0xFF3CC47C),
-    nearHill: Color(0xFF1EE368),
-    groundTop: Color(0xFF28E04A),
-    groundBody: Color(0xFFC86D2D),
-    brickColor: Color(0xFFE05A2B),
-    brickHighlight: Color(0xFFFF8F5C),
-    questionColor: Color(0xFFFFC928),
-    pipeMain: Color(0xFF19C94A),
-    pipeHighlight: Color(0xFF7BFF7D),
+    skyTop: Color(0xFF5C94FC),
+    skyBottom: Color(0xFF90C4FF),
+    accentGlow: Color(0xFFFFD700),
+    farHill: Color(0xFF00A800),
+    nearHill: Color(0xFF00E000),
+    groundTop: Color(0xFF00D800),
+    groundBody: Color(0xFFC84C0C),
+    brickColor: Color(0xFFD84000),
+    brickHighlight: Color(0xFFFFA044),
+    questionColor: Color(0xFFFCBC3C),
+    pipeMain: Color(0xFF00A800),
+    pipeHighlight: Color(0xFF68FF68),
   );
 
+  // Underground classic
+  static const LevelTheme undergroundCavern = LevelTheme(
+    skyTop: Color(0xFF000000),
+    skyBottom: Color(0xFF14142B),
+    accentGlow: Color(0xFF00F5D4),
+    farHill: Color(0xFF1B2038),
+    nearHill: Color(0xFF2B3A67),
+    groundTop: Color(0xFF008088),
+    groundBody: Color(0xFF005860),
+    brickColor: Color(0xFF008088),
+    brickHighlight: Color(0xFF48D8E0),
+    questionColor: Color(0xFFFCBC3C),
+    pipeMain: Color(0xFF008088),
+    pipeHighlight: Color(0xFF48D8E0),
+    hasStars: false,
+  );
+
+  // Athletic mushroom heights
   static const LevelTheme coralSkyways = LevelTheme(
-    skyTop: Color(0xFF6A24C8),
-    skyBottom: Color(0xFFFF7A90),
-    accentGlow: Color(0xFFFFD166),
-    farHill: Color(0xFF8D4CE0),
-    nearHill: Color(0xFF47C1FF),
+    skyTop: Color(0xFF4A148C),
+    skyBottom: Color(0xFFFF4081),
+    accentGlow: Color(0xFFFFD700),
+    farHill: Color(0xFF7B1FA2),
+    nearHill: Color(0xFF00E5FF),
     groundTop: Color(0xFF00E5C4),
-    groundBody: Color(0xFF53408C),
-    brickColor: Color(0xFFFF5E7E),
-    brickHighlight: Color(0xFFFFA5BA),
-    questionColor: Color(0xFFFFD83B),
-    pipeMain: Color(0xFF00D4A8),
-    pipeHighlight: Color(0xFF88FFE4),
+    groundBody: Color(0xFF4A2A70),
+    brickColor: Color(0xFFFF5252),
+    brickHighlight: Color(0xFFFF8A80),
+    questionColor: Color(0xFFFFD600),
+    pipeMain: Color(0xFF00C853),
+    pipeHighlight: Color(0xFF69F0AE),
     hasStars: true,
   );
 
+  // Castle fiery fortress
   static const LevelTheme starlightFortress = LevelTheme(
-    skyTop: Color(0xFF140C47),
-    skyBottom: Color(0xFF7A1EA1),
+    skyTop: Color(0xFF0A0008),
+    skyBottom: Color(0xFF38000A),
+    accentGlow: Color(0xFFFF3D00),
+    farHill: Color(0xFF26040A),
+    nearHill: Color(0xFF4D0510),
+    groundTop: Color(0xFF888888),
+    groundBody: Color(0xFF555555),
+    brickColor: Color(0xFF888888),
+    brickHighlight: Color(0xFFBBBBBB),
+    questionColor: Color(0xFFFCBC3C),
+    pipeMain: Color(0xFF666666),
+    pipeHighlight: Color(0xFFAAAAAA),
+    hasStars: true,
+    hasAurora: true,
+  );
+
+  // Deep ocean water world
+  static const LevelTheme deepOcean = LevelTheme(
+    skyTop: Color(0xFF003058),
+    skyBottom: Color(0xFF006898),
     accentGlow: Color(0xFF00F5D4),
-    farHill: Color(0xFF3B1A6E),
-    nearHill: Color(0xFF5C228F),
-    groundTop: Color(0xFF9B5DE5),
-    groundBody: Color(0xFF342A54),
-    brickColor: Color(0xFF6D5BD0),
-    brickHighlight: Color(0xFFA89AFF),
-    questionColor: Color(0xFFFFD60A),
-    pipeMain: Color(0xFF00D09C),
-    pipeHighlight: Color(0xFF75FFDF),
+    farHill: Color(0xFF004468),
+    nearHill: Color(0xFF007A9C),
+    groundTop: Color(0xFF00A0A8),
+    groundBody: Color(0xFF005068),
+    brickColor: Color(0xFF008898),
+    brickHighlight: Color(0xFF68E0F0),
+    questionColor: Color(0xFFFCBC3C),
+    pipeMain: Color(0xFF00A068),
+    pipeHighlight: Color(0xFF50F0B0),
+  );
+
+  // Snow / Ice world
+  static const LevelTheme snowPeak = LevelTheme(
+    skyTop: Color(0xFF1E88E5),
+    skyBottom: Color(0xFF90CAF9),
+    accentGlow: Color(0xFFFFFFFF),
+    farHill: Color(0xFFB0BEC5),
+    nearHill: Color(0xFFE0F7FA),
+    groundTop: Color(0xFFFFFFFF),
+    groundBody: Color(0xFF78909C),
+    brickColor: Color(0xFF80DEEA),
+    brickHighlight: Color(0xFFE0F7FA),
+    questionColor: Color(0xFFFFD600),
+    pipeMain: Color(0xFF00ACC1),
+    pipeHighlight: Color(0xFF80DEEA),
+  );
+
+  // Desert Dunes
+  static const LevelTheme desertDunes = LevelTheme(
+    skyTop: Color(0xFFFF8F00),
+    skyBottom: Color(0xFFFFD54F),
+    accentGlow: Color(0xFFFFF9C4),
+    farHill: Color(0xFFD87800),
+    nearHill: Color(0xFFFFA000),
+    groundTop: Color(0xFFFFE082),
+    groundBody: Color(0xFFD47A00),
+    brickColor: Color(0xFFE65100),
+    brickHighlight: Color(0xFFFFB74D),
+    questionColor: Color(0xFFFFEA00),
+    pipeMain: Color(0xFF2E7D32),
+    pipeHighlight: Color(0xFF81C784),
+  );
+
+  // Volcanic Inferno (World 8-4)
+  static const LevelTheme volcanicCore = LevelTheme(
+    skyTop: Color(0xFF200000),
+    skyBottom: Color(0xFF600000),
+    accentGlow: Color(0xFFFF5722),
+    farHill: Color(0xFF380000),
+    nearHill: Color(0xFF500000),
+    groundTop: Color(0xFF3E2723),
+    groundBody: Color(0xFF1B0000),
+    brickColor: Color(0xFF4E342E),
+    brickHighlight: Color(0xFF8D6E63),
+    questionColor: Color(0xFFFFAB00),
+    pipeMain: Color(0xFF37474F),
+    pipeHighlight: Color(0xFF78909C),
     hasStars: true,
     hasAurora: true,
   );
@@ -91,6 +177,7 @@ class LevelDefinition {
   final String name;
   final String subtitle;
   final LevelTheme theme;
+  final LevelVariant variant;
   final int cols;
   final int timeLimit;
   final List<List<TileType>> grid;
@@ -98,6 +185,7 @@ class LevelDefinition {
   final List<ItemEntity> coins;
   final List<MovingPlatform> platforms;
   final List<SpringPad> springs;
+  final List<FireBar> fireBars;
   final double spawnX;
   final double spawnY;
   final double checkpointX;
@@ -112,6 +200,7 @@ class LevelDefinition {
     required this.name,
     required this.subtitle,
     required this.theme,
+    this.variant = LevelVariant.overworld,
     required this.cols,
     required this.timeLimit,
     required this.grid,
@@ -119,6 +208,7 @@ class LevelDefinition {
     required this.coins,
     required this.platforms,
     required this.springs,
+    this.fireBars = const [],
     required this.spawnX,
     required this.spawnY,
     required this.checkpointX,
@@ -135,16 +225,18 @@ class LevelBuilder {
   static const int rows = GamePhysics.worldRows; // 16
   static const double ts = GamePhysics.tileSize; // 32.0
 
+  static int get levelCount => 32;
+
   static List<List<TileType>> _blankGrid(int cols) => List.generate(
         rows,
         (_) => List<TileType>.filled(cols, TileType.empty),
       );
 
   static void _fillGround(List<List<TileType>> grid, int startCol, int endCol,
-      {int topRow = 14}) {
+      {int topRow = 14, TileType type = TileType.ground}) {
     for (int c = startCol; c <= endCol && c < grid[0].length; c++) {
       for (int r = topRow; r < rows; r++) {
-        grid[r][c] = TileType.ground;
+        grid[r][c] = type;
       }
     }
   }
@@ -178,18 +270,21 @@ class LevelBuilder {
 
   static void _placeStairs(
       List<List<TileType>> grid, int startCol, int height, int baseRow,
-      {bool ascending = true}) {
+      {bool ascending = true, TileType stone = TileType.hardStone}) {
     for (int i = 0; i < height; i++) {
       final h = ascending ? (i + 1) : (height - i);
       for (int k = 0; k < h; k++) {
-        grid[baseRow - 1 - k][startCol + i] = TileType.hardStone;
+        final col = startCol + i;
+        if (col < grid[0].length && baseRow - 1 - k >= 0) {
+          grid[baseRow - 1 - k][col] = stone;
+        }
       }
     }
   }
 
   static List<ItemEntity> _coinArc(
       String prefix, double startCol, double peakRow, int count,
-      {double spacingCols = 1.2}) {
+      {double spacingCols = 1.0}) {
     final List<ItemEntity> list = [];
     for (int i = 0; i < count; i++) {
       final double t = count <= 1 ? 0.5 : i / (count - 1);
@@ -221,32 +316,491 @@ class LevelBuilder {
     );
   }
 
+  // World Names metadata
+  static const List<Map<String, String>> _worldNames = [
+    // World 1
+    {'az': 'Günəşli Göbələk Vadisi', 'en': 'Sunlit Mushroom Meadow'},
+    {'az': 'Qaranlıq Yeraltı Keçid', 'en': 'Dark Underground Pass'},
+    {'az': 'Bulud Platformaları', 'en': 'High Cloudway Athletic'},
+    {'az': 'Kral Kupanın Qalası', 'en': 'Koopa Castle I (Fake Bowser)'},
+    // World 2
+    {'az': 'Qızılı Təpəliklər', 'en': 'Golden Green Hills'},
+    {'az': 'Mərcan Dəniz Dərinliyi', 'en': 'Coral Reef Deep Water'},
+    {'az': 'Uçan Çip-Çip Körpüsü', 'en': 'Flying Cheep-Cheep Bridge'},
+    {'az': 'Lava Dəhlizi Qalası', 'en': 'Lava Hall Castle II'},
+    // World 3
+    {'az': 'Gecə Meşəsi Cığırı', 'en': 'Night Woods Trail'},
+    {'az': 'Kristal Mağara', 'en': 'Crystal Underground Cavern'},
+    {'az': 'Ağac Zirvəsi Yolları', 'en': 'Treetop Canopy Run'},
+    {'az': 'Zirehli Qala', 'en': 'Armored Keep III'},
+    // World 4
+    {'az': 'Tikanlı Göbələk Təpəsi', 'en': 'Spiny Mushroom Highlands'},
+    {'az': 'Dərin Qranit Şaxtası', 'en': 'Deep Granite Mines'},
+    {'az': 'Səma Göbələkləri', 'en': 'Sky Mushroom Canopy'},
+    {'az': 'Alov Zənciri Qalası', 'en': 'Fire Chain Castle IV'},
+    // World 5
+    {'az': 'Şaxtalı Qarlı Zirvələr', 'en': 'Frosty Snow Peaks'},
+    {'az': 'Buzlu Su Altı Tuneli', 'en': 'Frozen Sunken Passage'},
+    {'az': 'Küləkli Körpülər', 'en': 'Gale Winds High Bridge'},
+    {'az': 'Donmuş Od Qalası', 'en': 'Frozen Inferno Keep V'},
+    // World 6
+    {'az': 'Qızmar Səhra Qumları', 'en': 'Scorching Desert Dunes'},
+    {'az': 'Qədim Piramida İçi', 'en': 'Ancient Pyramid Crypt'},
+    {'az': 'Lakitu Hava Hücumu', 'en': 'Lakitu Sky Ambush'},
+    {'az': 'Qaranlıq Labirint Qalası', 'en': 'Dark Maze Fortress VI'},
+    // World 7
+    {'az': 'Göy Qurşağı Təpələri', 'en': 'Rainbow Rolling Hills'},
+    {'az': 'Qaynar Geyser Mağarası', 'en': 'Boiling Geyser Depths'},
+    {'az': 'Çəkic Qardaşları Səması', 'en': 'Hammer Bro Skywalk'},
+    {'az': 'Cəhənnəm Lava Qalası', 'en': 'Inferno Bastion VII'},
+    // World 8
+    {'az': 'Sonluq Yolu: Qaranlıq Çöl', 'en': 'Dark Plains of Fate'},
+    {'az': 'Təhlükəli Yeraltı Labirint', 'en': 'Perilous Deep Catacombs'},
+    {'az': 'Son Qala Önü Səma Yolu', 'en': 'Final Bastion Approach'},
+    {'az': 'Əsl Bouzerin Əzəmətli Taxtı', 'en': 'Bowser’s Final Throne'},
+  ];
+
   static LevelDefinition buildLevel(int index) {
-    switch (index) {
-      case 0:
-        return _buildWorld1();
-      case 1:
-        return _buildWorld2();
-      case 2:
-        return _buildWorld3();
-      default:
-        return _buildWorld1();
+    final clampedIdx = index.clamp(0, 31);
+    final world = (clampedIdx ~/ 4) + 1;
+    final stage = (clampedIdx % 4) + 1;
+    final code = '$world-$stage';
+    final nameData = _worldNames[clampedIdx];
+
+    // Determine variant & theme
+    LevelVariant variant;
+    LevelTheme theme;
+    bool hasBoss = stage == 4;
+
+    if (stage == 1) {
+      variant = LevelVariant.overworld;
+      theme = world == 3 || world == 6
+          ? LevelTheme.desertDunes
+          : (world == 5 ? LevelTheme.snowPeak : LevelTheme.sunlitMeadow);
+    } else if (stage == 2) {
+      if (world == 2 || world == 5) {
+        variant = LevelVariant.water;
+        theme = LevelTheme.deepOcean;
+      } else {
+        variant = LevelVariant.underground;
+        theme = LevelTheme.undergroundCavern;
+      }
+    } else if (stage == 3) {
+      variant = LevelVariant.athletic;
+      theme = LevelTheme.coralSkyways;
+    } else {
+      variant = LevelVariant.castle;
+      theme = world == 8 ? LevelTheme.volcanicCore : LevelTheme.starlightFortress;
     }
+
+    return _generateStage(
+      index: clampedIdx,
+      code: code,
+      name: nameData['az']!,
+      subtitle: nameData['en']!,
+      world: world,
+      stage: stage,
+      variant: variant,
+      theme: theme,
+      hasBoss: hasBoss,
+    );
   }
 
-  static int get levelCount => 3;
-
-  static LevelDefinition _buildWorld1() {
-    const int cols = 120;
+  static LevelDefinition _generateStage({
+    required int index,
+    required String code,
+    required String name,
+    required String subtitle,
+    required int world,
+    required int stage,
+    required LevelVariant variant,
+    required LevelTheme theme,
+    required bool hasBoss,
+  }) {
+    final int cols = 110 + world * 4 + (stage == 4 ? 12 : 0);
     final grid = _blankGrid(cols);
+    final enemies = <EnemyEntity>[];
+    final coins = <ItemEntity>[];
+    final platforms = <MovingPlatform>[];
+    final springs = <SpringPad>[];
+    final fireBars = <FireBar>[];
 
-    // Main ground with 3 classic jumpable gaps
-    _fillGround(grid, 0, 34);
-    _fillGround(grid, 38, 60);
-    _fillGround(grid, 64, 86);
-    _fillGround(grid, 90, cols - 1);
+    final TileType groundType = variant == LevelVariant.castle
+        ? TileType.hardStone
+        : (variant == LevelVariant.underground
+            ? TileType.hardStone
+            : TileType.ground);
+    final TileType brickType = variant == LevelVariant.underground
+        ? TileType.undergroundBrick
+        : (variant == LevelVariant.castle ? TileType.castleStone : TileType.brick);
 
-    // First ? block & brick cluster
+    // ==========================================
+    // STAGE 4: CASTLE & BOSS LEVEL
+    // ==========================================
+    if (stage == 4) {
+      // Lava moats and stone walkways
+      _fillGround(grid, 0, 22, topRow: 14, type: groundType);
+      _fillLava(grid, 23, 30);
+      _fillGround(grid, 31, 56, topRow: 14, type: groundType);
+      _fillLava(grid, 57, 66);
+      _fillGround(grid, 67, 88, topRow: 14, type: groundType);
+      _fillLava(grid, 89, 96);
+      _fillGround(grid, 97, cols - 1, topRow: 14, type: groundType);
+
+      // Bridges over lava
+      _placeRow(grid, 24, 12, [TileType.bridge, TileType.bridge, TileType.bridge, TileType.bridge]);
+      _placeRow(grid, 58, 12, [TileType.bridge, TileType.bridge, TileType.bridge, TileType.bridge, TileType.bridge]);
+      _placeRow(grid, 90, 12, [TileType.bowserBridge, TileType.bowserBridge, TileType.bowserBridge, TileType.bowserBridge, TileType.bowserBridge]);
+
+      // Power-up blocks
+      _placeRow(grid, 12, 10, [TileType.brick, TileType.questionPower, TileType.questionCoin, TileType.brick]);
+      _placeRow(grid, 42, 9, [TileType.hardStone, TileType.questionStar, TileType.questionPower, TileType.hardStone]);
+      _placeRow(grid, 74, 9, [TileType.brick, TileType.questionOneUp, TileType.questionPower, TileType.brick]);
+
+      // Fire bars in castle hallways
+      fireBars.add(FireBar(centerX: 38 * ts, centerY: 11 * ts, speed: 2.2, ballCount: 5));
+      fireBars.add(FireBar(centerX: 72 * ts, centerY: 10 * ts, speed: -2.5, ballCount: 5));
+      if (world >= 5) {
+        fireBars.add(FireBar(centerX: 82 * ts, centerY: 8 * ts, speed: 3.0, ballCount: 6));
+      }
+
+      // Podoboos jumping from lava
+      enemies.add(EnemyEntity(
+        id: 'pod_1',
+        type: EnemyType.podoboo,
+        x: 26.5 * ts,
+        y: 15 * ts,
+        vx: 0,
+        vy: -550.0,
+      ));
+      enemies.add(EnemyEntity(
+        id: 'pod_2',
+        type: EnemyType.podoboo,
+        x: 62.5 * ts,
+        y: 15 * ts,
+        vx: 0,
+        vy: -600.0,
+      ));
+
+      // Regular castle guard enemies
+      enemies.add(EnemyEntity(id: 'c_e1', type: EnemyType.spiny, x: 35 * ts, y: 13 * ts));
+      enemies.add(EnemyEntity(id: 'c_e2', type: EnemyType.buzzyBeetle, x: 48 * ts, y: 13 * ts));
+      enemies.add(EnemyEntity(id: 'c_e3', type: EnemyType.hammerBro, x: 76 * ts, y: 13 * ts));
+
+      // Boss Arena in the last section
+      final int bossHp = world == 8 ? 8 : (3 + (world > 4 ? 1 : 0));
+      final double bossX = (cols - 16) * ts;
+      enemies.add(EnemyEntity(
+        id: 'boss_w$world',
+        type: EnemyType.bowser,
+        x: bossX,
+        y: 14 * ts - 56,
+        vx: -70.0 - world * 5,
+        width: 52,
+        height: 56,
+        hp: bossHp,
+        maxHp: bossHp,
+      ));
+
+      // Golden Axe at the far end of the bridge
+      grid[11][cols - 6] = TileType.axe;
+
+      // Castle moving platforms over lava
+      platforms.add(MovingPlatform(
+        startX: 57.5 * ts,
+        startY: 12 * ts,
+        endX: 65.5 * ts,
+        endY: 12 * ts,
+        width: 76,
+        speed: 0.55,
+      ));
+
+      springs.add(SpringPad(x: 96 * ts, y: 14 * ts - 18));
+
+      coins.addAll(_coinRow('c_c1', 24, 9, 4));
+      coins.addAll(_coinArc('c_c2', 58.0, 8.5, 5));
+      coins.addAll(_coinRow('c_c3', 75, 7, 4));
+
+      return LevelDefinition(
+        index: index,
+        code: code,
+        name: name,
+        subtitle: subtitle,
+        theme: theme,
+        variant: variant,
+        cols: cols,
+        timeLimit: 360 + world * 10,
+        grid: grid,
+        enemies: enemies,
+        coins: coins,
+        platforms: platforms,
+        springs: springs,
+        fireBars: fireBars,
+        spawnX: 3 * ts,
+        spawnY: 12 * ts,
+        checkpointX: 68 * ts,
+        checkpointY: 12 * ts,
+        flagX: (cols - 5) * ts + 10,
+        flagTopY: 6 * ts,
+        hasBoss: true,
+      );
+    }
+
+    // ==========================================
+    // STAGE 2: WATER LEVEL
+    // ==========================================
+    if (variant == LevelVariant.water) {
+      // Coral sea floor and high coral arches
+      _fillGround(grid, 0, cols - 1, topRow: 14, type: TileType.ground);
+
+      // Sea coral obstacles & water blocks
+      for (int c = 12; c < cols - 20; c += 14) {
+        grid[13][c] = TileType.coral;
+        grid[12][c] = TileType.coral;
+        grid[11][c] = TileType.coral;
+        if (c % 28 == 0) {
+          _placeRow(grid, c + 2, 7, [TileType.brick, TileType.questionPower, TileType.brick]);
+        } else {
+          _placeRow(grid, c + 2, 9, [TileType.questionCoin, TileType.questionCoin]);
+        }
+      }
+
+      // Water enemies: Bloopers and Cheep Cheeps
+      for (int c = 20; c < cols - 25; c += 16) {
+        if ((c ~/ 16).isEven) {
+          enemies.add(EnemyEntity(
+            id: 'blooper_$c',
+            type: EnemyType.blooper,
+            x: c * ts,
+            y: 8 * ts,
+            vx: -35.0,
+            vy: 0,
+            width: 28,
+            height: 32,
+          ));
+        } else {
+          enemies.add(EnemyEntity(
+            id: 'cheep_$c',
+            type: EnemyType.cheepCheep,
+            x: c * ts,
+            y: 11 * ts,
+            vx: -80.0,
+            vy: 0,
+            width: 26,
+            height: 24,
+          ));
+        }
+      }
+
+      // Water coin arcs
+      coins.addAll(_coinArc('w_a1', 15.0, 6.0, 6, spacingCols: 1.2));
+      coins.addAll(_coinArc('w_a2', 45.0, 5.0, 6, spacingCols: 1.2));
+      coins.addAll(_coinArc('w_a3', 75.0, 6.0, 6, spacingCols: 1.2));
+
+      _placeStairs(grid, cols - 18, 5, 14, ascending: true);
+      grid[13][cols - 10] = TileType.hardStone;
+
+      return LevelDefinition(
+        index: index,
+        code: code,
+        name: name,
+        subtitle: subtitle,
+        theme: theme,
+        variant: variant,
+        cols: cols,
+        timeLimit: 380,
+        grid: grid,
+        enemies: enemies,
+        coins: coins,
+        platforms: platforms,
+        springs: springs,
+        spawnX: 3 * ts,
+        spawnY: 10 * ts,
+        checkpointX: (cols ~/ 2) * ts,
+        checkpointY: 10 * ts,
+        flagX: (cols - 10) * ts + 10,
+        flagTopY: 6 * ts,
+      );
+    }
+
+    // ==========================================
+    // STAGE 2: UNDERGROUND LEVEL
+    // ==========================================
+    if (variant == LevelVariant.underground) {
+      _fillGround(grid, 0, 32, topRow: 14, type: groundType);
+      _fillGround(grid, 36, 68, topRow: 14, type: groundType);
+      _fillGround(grid, 72, cols - 1, topRow: 14, type: groundType);
+
+      // Underground ceiling for authentic SMB underground feel
+      for (int c = 0; c < cols - 12; c++) {
+        grid[0][c] = brickType;
+        grid[1][c] = brickType;
+      }
+
+      // Brick rows & Question blocks
+      _placeRow(grid, 14, 10, [TileType.questionCoin, brickType, TileType.questionPower, brickType]);
+      _placeRow(grid, 22, 6, [brickType, brickType, TileType.questionStar, brickType, brickType]);
+      _placeRow(grid, 42, 10, [brickType, TileType.questionCoin, TileType.questionOneUp, brickType]);
+      _placeRow(grid, 54, 7, [brickType, brickType, brickType, TileType.questionCoin]);
+      _placeRow(grid, 78, 10, [TileType.questionPower, brickType, TileType.questionCoin]);
+
+      // Pipes
+      _placePipe(grid, 28, 11);
+      _placePipe(grid, 62, 10);
+      _placePipe(grid, 84, 12);
+
+      // Buzzy Beetles and Goombas thrive underground
+      enemies.add(EnemyEntity(id: 'ug_g1', type: EnemyType.goomba, x: 16 * ts, y: 13 * ts));
+      enemies.add(EnemyEntity(id: 'ug_b1', type: EnemyType.buzzyBeetle, x: 24 * ts, y: 13 * ts));
+      enemies.add(EnemyEntity(id: 'ug_p1', type: EnemyType.piranha, x: 28.5 * ts + 2, y: 11 * ts - 28, vx: 0, height: 32));
+      enemies.add(EnemyEntity(id: 'ug_b2', type: EnemyType.buzzyBeetle, x: 46 * ts, y: 13 * ts));
+      enemies.add(EnemyEntity(id: 'ug_k1', type: EnemyType.koopaGreen, x: 58 * ts, y: 13 * ts - 6, height: 36));
+      enemies.add(EnemyEntity(id: 'ug_p2', type: EnemyType.piranha, x: 62.5 * ts + 2, y: 10 * ts - 28, vx: 0, height: 32));
+      enemies.add(EnemyEntity(id: 'ug_s1', type: EnemyType.spiny, x: 76 * ts, y: 13 * ts));
+      if (world >= 4) {
+        enemies.add(EnemyEntity(id: 'ug_h1', type: EnemyType.hammerBro, x: 80 * ts, y: 13 * ts));
+      }
+
+      platforms.add(MovingPlatform(
+        startX: 32.5 * ts,
+        startY: 12 * ts,
+        endX: 35.5 * ts,
+        endY: 12 * ts,
+        width: 78,
+        speed: 0.55,
+      ));
+      platforms.add(MovingPlatform(
+        startX: 68.5 * ts,
+        startY: 12 * ts,
+        endX: 71.5 * ts,
+        endY: 12 * ts,
+        width: 78,
+        speed: 0.55,
+      ));
+
+      springs.add(SpringPad(x: 35 * ts, y: 14 * ts - 18));
+
+      coins.addAll(_coinRow('ug_r1', 14, 9, 4));
+      coins.addAll(_coinArc('ug_a1', 32.5, 9.0, 4));
+      coins.addAll(_coinRow('ug_r2', 54, 6, 4));
+      coins.addAll(_coinArc('ug_a2', 68.5, 9.0, 4));
+
+      // Exit stairs & flagpole (uncovered at end)
+      _placeStairs(grid, cols - 16, 5, 14, ascending: true);
+      grid[13][cols - 8] = TileType.hardStone;
+
+      return LevelDefinition(
+        index: index,
+        code: code,
+        name: name,
+        subtitle: subtitle,
+        theme: theme,
+        variant: variant,
+        cols: cols,
+        timeLimit: 320 + world * 5,
+        grid: grid,
+        enemies: enemies,
+        coins: coins,
+        platforms: platforms,
+        springs: springs,
+        spawnX: 3 * ts,
+        spawnY: 12 * ts,
+        checkpointX: 52 * ts,
+        checkpointY: 12 * ts,
+        flagX: (cols - 8) * ts + 10,
+        flagTopY: 6 * ts,
+      );
+    }
+
+    // ==========================================
+    // STAGE 3: ATHLETIC / SKY LEVEL
+    // ==========================================
+    if (variant == LevelVariant.athletic) {
+      // Small ground islands with many gaps and high mushroom/cloud platforms
+      _fillGround(grid, 0, 18, topRow: 14, type: groundType);
+      _fillGround(grid, 26, 42, topRow: 14, type: groundType);
+      _fillGround(grid, 54, 70, topRow: 14, type: groundType);
+      _fillGround(grid, 82, 98, topRow: 14, type: groundType);
+      _fillGround(grid, 106, cols - 1, topRow: 14, type: groundType);
+
+      // High mushroom / cloud walkways
+      _placeRow(grid, 10, 10, [TileType.cloudPlatform, TileType.questionPower, TileType.cloudPlatform]);
+      _placeRow(grid, 20, 8, [TileType.cloudPlatform, TileType.questionCoin, TileType.cloudPlatform, TileType.questionStar, TileType.cloudPlatform]);
+      _placeRow(grid, 44, 7, [TileType.cloudPlatform, TileType.cloudPlatform, TileType.questionOneUp, TileType.cloudPlatform]);
+      _placeRow(grid, 72, 8, [TileType.cloudPlatform, TileType.questionCoin, TileType.cloudPlatform]);
+      _placeRow(grid, 100, 9, [TileType.cloudPlatform, TileType.questionPower, TileType.cloudPlatform]);
+
+      // Moving platforms connecting gaps
+      platforms.add(MovingPlatform(startX: 18.5 * ts, startY: 12 * ts, endX: 25.5 * ts, endY: 10 * ts, width: 80, speed: 0.5));
+      platforms.add(MovingPlatform(startX: 42.5 * ts, startY: 11 * ts, endX: 53.5 * ts, endY: 11 * ts, width: 84, speed: 0.6));
+      platforms.add(MovingPlatform(startX: 70.5 * ts, startY: 13 * ts, endX: 81.5 * ts, endY: 9 * ts, width: 80, speed: 0.55));
+      platforms.add(MovingPlatform(startX: 98.5 * ts, startY: 11 * ts, endX: 105.5 * ts, endY: 11 * ts, width: 80, speed: 0.5));
+
+      // Springs for high air launches
+      springs.add(SpringPad(x: 17 * ts, y: 14 * ts - 18));
+      springs.add(SpringPad(x: 41 * ts, y: 14 * ts - 18));
+      springs.add(SpringPad(x: 69 * ts, y: 14 * ts - 18));
+      springs.add(SpringPad(x: 97 * ts, y: 14 * ts - 18));
+
+      // Flying Koopa Paratroopas & Lakitu in later athletic worlds
+      enemies.add(EnemyEntity(id: 'ath_kp1', type: EnemyType.koopaParatroopa, x: 22 * ts, y: 7 * ts, vx: -50, hasWings: true));
+      enemies.add(EnemyEntity(id: 'ath_k1', type: EnemyType.koopaRed, x: 32 * ts, y: 13 * ts - 6, height: 36));
+      enemies.add(EnemyEntity(id: 'ath_g1', type: EnemyType.goomba, x: 38 * ts, y: 13 * ts));
+      enemies.add(EnemyEntity(id: 'ath_kp2', type: EnemyType.koopaParatroopa, x: 48 * ts, y: 6 * ts, vx: 50, hasWings: true));
+      enemies.add(EnemyEntity(id: 'ath_k2', type: EnemyType.koopaGreen, x: 62 * ts, y: 13 * ts - 6, height: 36));
+
+      if (world >= 3) {
+        enemies.add(EnemyEntity(id: 'ath_hb', type: EnemyType.hammerBro, x: 66 * ts, y: 13 * ts));
+      }
+      if (world >= 6) {
+        enemies.add(EnemyEntity(id: 'ath_lak', type: EnemyType.lakitu, x: 40 * ts, y: 2.5 * ts, vx: 60));
+      }
+
+      coins.addAll(_coinArc('ath_a1', 18.0, 7.5, 5));
+      coins.addAll(_coinArc('ath_a2', 43.0, 6.0, 6));
+      coins.addAll(_coinArc('ath_a3', 71.0, 7.0, 5));
+      coins.addAll(_coinRow('ath_r1', 84, 8, 5));
+
+      _placeStairs(grid, cols - 16, 5, 14, ascending: true);
+      grid[13][cols - 8] = TileType.hardStone;
+
+      return LevelDefinition(
+        index: index,
+        code: code,
+        name: name,
+        subtitle: subtitle,
+        theme: theme,
+        variant: variant,
+        cols: cols,
+        timeLimit: 340 + world * 5,
+        grid: grid,
+        enemies: enemies,
+        coins: coins,
+        platforms: platforms,
+        springs: springs,
+        spawnX: 3 * ts,
+        spawnY: 12 * ts,
+        checkpointX: 56 * ts,
+        checkpointY: 12 * ts,
+        flagX: (cols - 8) * ts + 10,
+        flagTopY: 6 * ts,
+      );
+    }
+
+    // ==========================================
+    // STAGE 1: OVERWORLD CLASSIC
+    // ==========================================
+    // Classic Overworld ground with 3 jumpable gaps
+    final int gap1 = 30 + (world * 2);
+    final int gap2 = 58 + (world * 2);
+    final int gap3 = 84 + (world * 2);
+
+    _fillGround(grid, 0, gap1, topRow: 14, type: groundType);
+    _fillGround(grid, gap1 + 4, gap2, topRow: 14, type: groundType);
+    _fillGround(grid, gap2 + 4, gap3, topRow: 14, type: groundType);
+    _fillGround(grid, gap3 + 4, cols - 1, topRow: 14, type: groundType);
+
+    // Initial ? blocks & bricks
     grid[10][12] = TileType.questionCoin;
     _placeRow(grid, 16, 10, [
       TileType.brick,
@@ -255,14 +809,15 @@ class LevelBuilder {
       TileType.questionCoin,
       TileType.brick,
     ]);
-    grid[6][18] = TileType.questionOneUp; // High bonus block!
+    grid[6][18] = TileType.questionOneUp;
 
-    // Warp pipes (with piranha plants on pipes 2 & 3)
-    _placePipe(grid, 24, 12);
-    _placePipe(grid, 31, 11);
-    _placePipe(grid, 44, 10);
+    // Warp pipes
+    _placePipe(grid, 22, 12);
+    _placePipe(grid, 28, 11);
+    _placePipe(grid, 42, 10);
+    _placePipe(grid, 68, 11);
 
-    // Elevated brick sky-bridge with Starman!
+    // Mid sky-bridge with Starman
     _placeRow(grid, 48, 9, [
       TileType.brick,
       TileType.brick,
@@ -277,103 +832,77 @@ class LevelBuilder {
       TileType.brick,
     ]);
 
-    // Gap 2 (61..63) has a bouncy spring before it & high sky coins!
-    _placeRow(grid, 65, 10, [
+    // Elevated blocks near gaps
+    _placeRow(grid, gap1 + 6, 10, [
       TileType.questionCoin,
       TileType.brick,
       TileType.questionPower,
       TileType.brick,
     ]);
-
-    // Elevated coin bridge over Gap 3 (87..89)
-    _placeRow(grid, 74, 10, [
+    _placeRow(grid, gap2 + 6, 10, [
       TileType.brick,
       TileType.questionCoin,
       TileType.questionCoin,
       TileType.brick,
     ]);
 
-    // Staircase finale + Flagpole ground
-    _placeStairs(grid, 94, 4, 14, ascending: true);
-    _placeStairs(grid, 100, 4, 14, ascending: false);
-    _placeStairs(grid, 106, 5, 14, ascending: true);
-    grid[13][114] = TileType.hardStone; // Flagpole base
+    // Enemies scaled by world
+    enemies.add(EnemyEntity(id: 'ow_g1', type: EnemyType.goomba, x: 15 * ts, y: 13 * ts));
+    enemies.add(EnemyEntity(id: 'ow_g2', type: EnemyType.goomba, x: 20 * ts, y: 13 * ts));
+    enemies.add(EnemyEntity(id: 'ow_p1', type: EnemyType.piranha, x: 28.5 * ts + 2, y: 11 * ts - 28, vx: 0, height: 32));
+    enemies.add(EnemyEntity(id: 'ow_k1', type: EnemyType.koopaGreen, x: 36 * ts, y: 13 * ts - 6, height: 36));
+    enemies.add(EnemyEntity(id: 'ow_p2', type: EnemyType.piranha, x: 42.5 * ts + 2, y: 10 * ts - 28, vx: 0, height: 32));
+    enemies.add(EnemyEntity(id: 'ow_g3', type: EnemyType.goomba, x: 50 * ts, y: 13 * ts));
+    enemies.add(EnemyEntity(id: 'ow_k2', type: EnemyType.koopaRed, x: 62 * ts, y: 13 * ts - 6, height: 36));
+    enemies.add(EnemyEntity(id: 'ow_g4', type: EnemyType.goomba, x: 74 * ts, y: 13 * ts));
 
-    final enemies = <EnemyEntity>[
-      EnemyEntity(id: 'w1_g1', type: EnemyType.goomba, x: 15 * ts, y: 13 * ts),
-      EnemyEntity(id: 'w1_g2', type: EnemyType.goomba, x: 21 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w1_p1',
-          type: EnemyType.piranha,
-          x: 31.5 * ts + 2,
-          y: 11 * ts - 28,
-          vx: 0,
-          width: 28,
-          height: 32),
-      EnemyEntity(
-          id: 'w1_k1',
-          type: EnemyType.koopaGreen,
-          x: 41 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      EnemyEntity(
-          id: 'w1_p2',
-          type: EnemyType.piranha,
-          x: 44.5 * ts + 2,
-          y: 10 * ts - 28,
-          vx: 0,
-          width: 28,
-          height: 32),
-      EnemyEntity(id: 'w1_g3', type: EnemyType.goomba, x: 52 * ts, y: 13 * ts),
-      EnemyEntity(id: 'w1_g4', type: EnemyType.goomba, x: 56 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w1_k2',
-          type: EnemyType.koopaRed,
-          x: 70 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      EnemyEntity(id: 'w1_g5', type: EnemyType.goomba, x: 77 * ts, y: 13 * ts),
-      EnemyEntity(id: 'w1_g6', type: EnemyType.goomba, x: 81 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w1_k3',
-          type: EnemyType.koopaGreen,
-          x: 92 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-    ];
+    if (world >= 2) {
+      enemies.add(EnemyEntity(id: 'ow_kp1', type: EnemyType.koopaParatroopa, x: 46 * ts, y: 8 * ts, vx: -40, hasWings: true));
+    }
+    if (world >= 3) {
+      enemies.add(EnemyEntity(id: 'ow_bz', type: EnemyType.buzzyBeetle, x: 80 * ts, y: 13 * ts));
+    }
+    if (world >= 5) {
+      enemies.add(EnemyEntity(id: 'ow_hb', type: EnemyType.hammerBro, x: 92 * ts, y: 13 * ts));
+    }
+    if (world >= 7) {
+      enemies.add(EnemyEntity(id: 'ow_lak', type: EnemyType.lakitu, x: 30 * ts, y: 2.5 * ts, vx: 50));
+    }
 
-    final coins = <ItemEntity>[
-      ..._coinArc('w1_a1', 34.8, 10.5, 4, spacingCols: 0.9),
-      ..._coinRow('w1_r1', 54, 5, 5),
-      ..._coinArc('w1_a2', 60.5, 8.2, 5, spacingCols: 0.9),
-      ..._coinRow('w1_r2', 75, 9, 2),
-      ..._coinArc('w1_a3', 86.5, 10.2, 4, spacingCols: 0.9),
-      ..._coinRow('w1_r3', 100, 9, 4),
-    ];
+    // Coins
+    coins.addAll(_coinArc('ow_a1', gap1 - 1.0, 10.0, 4, spacingCols: 0.9));
+    coins.addAll(_coinRow('ow_r1', 54, 5, 5));
+    coins.addAll(_coinArc('ow_a2', gap2 - 1.0, 9.5, 4, spacingCols: 0.9));
+    coins.addAll(_coinArc('ow_a3', gap3 - 1.0, 10.0, 4, spacingCols: 0.9));
 
-    final platforms = <MovingPlatform>[
-      MovingPlatform(
-        startX: 85 * ts,
-        startY: 11 * ts,
-        endX: 90 * ts,
-        endY: 11 * ts,
-        width: 80,
-        speed: 0.55,
-      ),
-    ];
+    // Moving platform over gap 2
+    platforms.add(MovingPlatform(
+      startX: (gap2 + 0.5) * ts,
+      startY: 11 * ts,
+      endX: (gap2 + 3.5) * ts,
+      endY: 11 * ts,
+      width: 80,
+      speed: 0.55,
+    ));
 
-    final springs = <SpringPad>[
-      SpringPad(x: 59 * ts, y: 14 * ts - 18),
-    ];
+    // Spring before gap 1
+    springs.add(SpringPad(x: (gap1 - 1) * ts, y: 14 * ts - 18));
+
+    // Staircase finale + flagpole ground
+    _placeStairs(grid, cols - 24, 4, 14, ascending: true);
+    _placeStairs(grid, cols - 18, 4, 14, ascending: false);
+    _placeStairs(grid, cols - 12, 5, 14, ascending: true);
+    grid[13][cols - 5] = TileType.hardStone;
 
     return LevelDefinition(
-      index: 0,
-      code: '1-1',
-      name: 'Günəşli Göbələk Vadisi',
-      subtitle: 'Sunlit Mushroom Meadow',
-      theme: LevelTheme.sunlitMeadow,
+      index: index,
+      code: code,
+      name: name,
+      subtitle: subtitle,
+      theme: theme,
+      variant: variant,
       cols: cols,
-      timeLimit: 300,
+      timeLimit: 300 + world * 5,
       grid: grid,
       enemies: enemies,
       coins: coins,
@@ -381,374 +910,10 @@ class LevelBuilder {
       springs: springs,
       spawnX: 3 * ts,
       spawnY: 12 * ts,
-      checkpointX: 65 * ts,
+      checkpointX: (gap2 + 8) * ts,
       checkpointY: 12 * ts,
-      flagX: 114 * ts + 10,
+      flagX: (cols - 5) * ts + 10,
       flagTopY: 6 * ts,
-    );
-  }
-
-  static LevelDefinition _buildWorld2() {
-    const int cols = 128;
-    final grid = _blankGrid(cols);
-
-    // Crystal sky islands & bridges
-    _fillGround(grid, 0, 22);
-    _fillGround(grid, 27, 46);
-    _fillGround(grid, 55, 76);
-    _fillGround(grid, 86, 105);
-    _fillGround(grid, 110, cols - 1);
-
-    // Crystal sky platforms
-    _placeRow(grid, 10, 10, [
-      TileType.crystalBlock,
-      TileType.questionPower,
-      TileType.crystalBlock,
-      TileType.questionCoin,
-      TileType.crystalBlock,
-    ]);
-    _placePipe(grid, 18, 11);
-
-    // High crystal bridge after first gap
-    _placeRow(grid, 30, 10, [
-      TileType.crystalBlock,
-      TileType.brick,
-      TileType.questionCoin,
-      TileType.brick,
-      TileType.crystalBlock,
-    ]);
-    _placeRow(grid, 36, 7, [
-      TileType.crystalBlock,
-      TileType.questionStar,
-      TileType.crystalBlock,
-    ]);
-    _placePipe(grid, 42, 11);
-
-    // Mid-section crystal fortress + Checkpoint
-    _placeRow(grid, 58, 10, [
-      TileType.questionPower,
-      TileType.crystalBlock,
-      TileType.questionOneUp,
-      TileType.crystalBlock,
-    ]);
-    _placePipe(grid, 68, 10);
-    _placeRow(grid, 72, 9, [
-      TileType.brick,
-      TileType.questionCoin,
-      TileType.brick,
-    ]);
-
-    // Upper crystal walkway
-    _placeRow(grid, 90, 9, [
-      TileType.crystalBlock,
-      TileType.crystalBlock,
-      TileType.questionCoin,
-      TileType.crystalBlock,
-      TileType.crystalBlock,
-    ]);
-
-    // Goal staircase & Flagpole
-    _placeStairs(grid, 112, 5, 14, ascending: true);
-    grid[13][121] = TileType.hardStone;
-
-    final enemies = <EnemyEntity>[
-      EnemyEntity(id: 'w2_g1', type: EnemyType.goomba, x: 12 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w2_p1',
-          type: EnemyType.piranha,
-          x: 18.5 * ts + 2,
-          y: 11 * ts - 28,
-          vx: 0,
-          width: 28,
-          height: 32),
-      EnemyEntity(
-          id: 'w2_k1',
-          type: EnemyType.koopaRed,
-          x: 32 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      EnemyEntity(id: 'w2_g2', type: EnemyType.goomba, x: 37 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w2_p2',
-          type: EnemyType.piranha,
-          x: 42.5 * ts + 2,
-          y: 11 * ts - 28,
-          vx: 0,
-          width: 28,
-          height: 32),
-      EnemyEntity(
-          id: 'w2_k2',
-          type: EnemyType.koopaGreen,
-          x: 61 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      EnemyEntity(id: 'w2_g3', type: EnemyType.goomba, x: 64 * ts, y: 13 * ts),
-      EnemyEntity(id: 'w2_s1', type: EnemyType.spiny, x: 74 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w2_k3',
-          type: EnemyType.koopaRed,
-          x: 92 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      EnemyEntity(id: 'w2_g4', type: EnemyType.goomba, x: 98 * ts, y: 13 * ts),
-    ];
-
-    final coins = <ItemEntity>[
-      ..._coinArc('w2_a1', 23.0, 9.5, 4, spacingCols: 0.9),
-      ..._coinRow('w2_r1', 35, 6, 4),
-      ..._coinArc('w2_a2', 48.0, 9.0, 5, spacingCols: 1.0),
-      ..._coinRow('w2_r2', 78, 8, 6),
-      ..._coinRow('w2_r3', 90, 8, 5),
-      ..._coinArc('w2_a3', 106.0, 9.5, 4, spacingCols: 0.9),
-    ];
-
-    final platforms = <MovingPlatform>[
-      // Gap 1 moving bridge (cols 23..26)
-      MovingPlatform(
-        startX: 22.5 * ts,
-        startY: 12 * ts,
-        endX: 25.5 * ts,
-        endY: 12 * ts,
-        width: 78,
-        speed: 0.55,
-      ),
-      // Gap 2 dual-platform sky crossing (cols 47..54)
-      MovingPlatform(
-        startX: 47 * ts,
-        startY: 12 * ts,
-        endX: 50.5 * ts,
-        endY: 10 * ts,
-        width: 82,
-        speed: 0.5,
-      ),
-      MovingPlatform(
-        startX: 52 * ts,
-        startY: 10 * ts,
-        endX: 54.5 * ts,
-        endY: 12 * ts,
-        width: 78,
-        speed: 0.55,
-      ),
-      // Gap 3 elevator + horizontal platform (cols 77..85)
-      MovingPlatform(
-        startX: 77 * ts,
-        startY: 13 * ts,
-        endX: 77 * ts,
-        endY: 9 * ts,
-        width: 82,
-        speed: 0.6,
-      ),
-      MovingPlatform(
-        startX: 80.5 * ts,
-        startY: 10 * ts,
-        endX: 84.5 * ts,
-        endY: 10 * ts,
-        width: 84,
-        speed: 0.55,
-      ),
-    ];
-
-    final springs = <SpringPad>[
-      SpringPad(x: 45 * ts, y: 14 * ts - 18),
-      SpringPad(x: 104 * ts, y: 14 * ts - 18),
-    ];
-
-    return LevelDefinition(
-      index: 1,
-      code: '1-2',
-      name: 'Mərcan Kristal Səmaları',
-      subtitle: 'Coral Crystal Skyways',
-      theme: LevelTheme.coralSkyways,
-      cols: cols,
-      timeLimit: 320,
-      grid: grid,
-      enemies: enemies,
-      coins: coins,
-      platforms: platforms,
-      springs: springs,
-      spawnX: 3 * ts,
-      spawnY: 12 * ts,
-      checkpointX: 57 * ts,
-      checkpointY: 12 * ts,
-      flagX: 121 * ts + 10,
-      flagTopY: 6 * ts,
-    );
-  }
-
-  static LevelDefinition _buildWorld3() {
-    const int cols = 134;
-    final grid = _blankGrid(cols);
-
-    // Starlight Fortress with glowing lava moats & Boss Arena
-    _fillGround(grid, 0, 20);
-    _fillLava(grid, 21, 27);
-    _fillGround(grid, 28, 52);
-    _fillLava(grid, 53, 62);
-    _fillGround(grid, 63, 88);
-    _fillLava(grid, 89, 94);
-    _fillGround(grid, 95, cols - 1); // Boss Arena + Finale!
-
-    // Bridge tiles over lava 1
-    _placeRow(grid, 22, 12, [
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-    ]);
-
-    // Power-up station 1 (Fire Flower!)
-    _placeRow(grid, 11, 10, [
-      TileType.brick,
-      TileType.questionPower,
-      TileType.questionCoin,
-      TileType.brick,
-    ]);
-    _placePipe(grid, 17, 11);
-
-    // Mid-section castle blocks + Starman
-    _placeRow(grid, 33, 10, [
-      TileType.hardStone,
-      TileType.questionCoin,
-      TileType.questionPower,
-      TileType.hardStone,
-    ]);
-    _placeRow(grid, 42, 8, [
-      TileType.brick,
-      TileType.questionStar,
-      TileType.brick,
-    ]);
-    _placePipe(grid, 47, 11);
-
-    // Bridge over lava 2 + Checkpoint at 65
-    _placeRow(grid, 66, 10, [
-      TileType.questionPower,
-      TileType.brick,
-      TileType.questionOneUp,
-      TileType.brick,
-    ]);
-    _placeRow(grid, 75, 9, [
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-    ]);
-
-    // Boss Arena (cols 96..118) with high side platforms for tactical stomps!
-    _placeRow(grid, 99, 10, [
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-    ]);
-    _placeRow(grid, 110, 10, [
-      TileType.bridge,
-      TileType.bridge,
-      TileType.bridge,
-    ]);
-    grid[10][105] = TileType.questionPower; // Emergency Fire Flower in Arena!
-
-    // Arena exit barrier wall (broken/opened or climbable after boss!) & Goal Flag
-    grid[13][126] = TileType.hardStone;
-
-    final enemies = <EnemyEntity>[
-      EnemyEntity(id: 'w3_s1', type: EnemyType.spiny, x: 14 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w3_p1',
-          type: EnemyType.piranha,
-          x: 17.5 * ts + 2,
-          y: 11 * ts - 28,
-          vx: 0,
-          width: 28,
-          height: 32),
-      EnemyEntity(
-          id: 'w3_k1',
-          type: EnemyType.koopaRed,
-          x: 35 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      EnemyEntity(id: 'w3_g1', type: EnemyType.goomba, x: 40 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w3_p2',
-          type: EnemyType.piranha,
-          x: 47.5 * ts + 2,
-          y: 11 * ts - 28,
-          vx: 0,
-          width: 28,
-          height: 32),
-      EnemyEntity(id: 'w3_s2', type: EnemyType.spiny, x: 70 * ts, y: 13 * ts),
-      EnemyEntity(
-          id: 'w3_k2',
-          type: EnemyType.koopaGreen,
-          x: 82 * ts,
-          y: 13 * ts - 6,
-          height: 36),
-      // KING KOOPA REX BOSS!
-      EnemyEntity(
-        id: 'w3_boss',
-        type: EnemyType.bossRex,
-        x: 112 * ts,
-        y: 14 * ts - 56,
-        vx: -80,
-        width: 48,
-        height: 56,
-        hp: 5,
-        maxHp: 5,
-      ),
-    ];
-
-    final coins = <ItemEntity>[
-      ..._coinRow('w3_r1', 22, 10, 4),
-      ..._coinArc('w3_a1', 54.0, 9.0, 5, spacingCols: 1.1),
-      ..._coinRow('w3_r2', 75, 7, 5),
-      ..._coinArc('w3_a2', 89.5, 9.5, 4, spacingCols: 0.9),
-      ..._coinRow('w3_r3', 99, 8, 3),
-      ..._coinRow('w3_r4', 110, 8, 3),
-    ];
-
-    final platforms = <MovingPlatform>[
-      MovingPlatform(
-        startX: 53.5 * ts,
-        startY: 12 * ts,
-        endX: 59.5 * ts,
-        endY: 12 * ts,
-        width: 86,
-        speed: 0.5,
-      ),
-      MovingPlatform(
-        startX: 89 * ts,
-        startY: 12 * ts,
-        endX: 93 * ts,
-        endY: 12 * ts,
-        width: 78,
-        speed: 0.6,
-      ),
-    ];
-
-    final springs = <SpringPad>[
-      SpringPad(x: 96 * ts, y: 14 * ts - 18),
-      SpringPad(x: 115 * ts, y: 14 * ts - 18),
-    ];
-
-    return LevelDefinition(
-      index: 2,
-      code: '1-3',
-      name: 'Ulduz İşıqlı Lava Qalası',
-      subtitle: 'Starlight Lava Fortress (Boss)',
-      theme: LevelTheme.starlightFortress,
-      cols: cols,
-      timeLimit: 360,
-      grid: grid,
-      enemies: enemies,
-      coins: coins,
-      platforms: platforms,
-      springs: springs,
-      spawnX: 3 * ts,
-      spawnY: 12 * ts,
-      checkpointX: 65 * ts,
-      checkpointY: 12 * ts,
-      flagX: 126 * ts + 10,
-      flagTopY: 6 * ts,
-      hasBoss: true,
     );
   }
 }

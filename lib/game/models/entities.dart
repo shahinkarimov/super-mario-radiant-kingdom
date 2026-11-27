@@ -60,6 +60,7 @@ class PlayerState {
   bool onGround = false;
   bool crouching = false;
   bool groundPounding = false;
+  bool inWater = false;
 
   // Timers
   double coyoteTimer = 0;
@@ -73,6 +74,7 @@ class PlayerState {
   double walkAnimTimer = 0;
   double squashX = 1.0;
   double squashY = 1.0;
+  double swimAnimTimer = 0;
 
   // Combo Fever mechanic
   int comboCount = 0;
@@ -116,13 +118,19 @@ class EnemyEntity {
   bool isShell = false;
   bool shellMoving = false;
   double animTimer = 0;
+  int facing = -1; // 1 = right, -1 = left
 
-  // Piranha & Boss helpers
+  // Piranha, Boss, special enemy helpers
   double phaseTimer = 0;
   int hp = 1;
   int maxHp = 1;
   double hitFlashTimer = 0;
   double attackCooldown = 1.8;
+
+  // v2.0 — Hammer Bro / Lakitu helpers
+  double throwTimer = 0;
+  double jumpTimer = 0;
+  bool hasWings = false; // For KoopaParatroopa
 
   EnemyEntity({
     required this.id,
@@ -135,6 +143,7 @@ class EnemyEntity {
     this.height = 28.0,
     this.hp = 1,
     this.maxHp = 1,
+    this.hasWings = false,
   })  : originX = x,
         originY = y;
 
@@ -193,6 +202,25 @@ class FireballEntity {
       Rect.fromCenter(center: Offset(x, y), width: radius * 2, height: radius * 2);
 }
 
+class HammerProjectile {
+  double x;
+  double y;
+  double vx;
+  double vy;
+  bool active = true;
+  double life = 2.5;
+  double animTimer = 0;
+
+  HammerProjectile({
+    required this.x,
+    required this.y,
+    required this.vx,
+    required this.vy,
+  });
+
+  Rect get rect => Rect.fromLTWH(x - 8, y - 8, 16, 16);
+}
+
 class MovingPlatform {
   double x;
   double y;
@@ -237,6 +265,24 @@ class SpringPad {
   });
 
   Rect get rect => Rect.fromLTWH(x, y, width, height);
+}
+
+class FireBar {
+  final double centerX;
+  final double centerY;
+  final double length;
+  final double speed;
+  double angle;
+  final int ballCount;
+
+  FireBar({
+    required this.centerX,
+    required this.centerY,
+    this.length = 80.0,
+    this.speed = 2.0,
+    this.angle = 0.0,
+    this.ballCount = 5,
+  });
 }
 
 class TileBump {

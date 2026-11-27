@@ -21,11 +21,15 @@ class LevelSelectScreen extends StatefulWidget {
 }
 
 class _LevelSelectScreenState extends State<LevelSelectScreen> {
+  int _selectedWorld = 1; // 1..8
+
   @override
   Widget build(BuildContext context) {
-    final levels = List.generate(
-      LevelBuilder.levelCount,
-      (i) => LevelBuilder.buildLevel(i),
+    // 4 stages for currently selected world
+    final int startIdx = (_selectedWorld - 1) * 4;
+    final worldLevels = List.generate(
+      4,
+      (i) => LevelBuilder.buildLevel(startIdx + i),
     );
 
     return Scaffold(
@@ -44,9 +48,10 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
         child: SafeArea(
           child: Column(
             children: [
+              // Top Bar
               Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 child: Row(
                   children: [
                     IconButton.filled(
@@ -61,29 +66,79 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                     const SizedBox(width: 14),
                     const Expanded(
                       child: Text(
-                        'DÜNYA SEÇİMİ',
+                        'DÜNYA SEÇİMİ (8 DÜNYA · 32 MƏRHƏLƏ)',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 24,
+                          fontSize: 20,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 1.2,
+                          letterSpacing: 1.1,
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
+
+              // World Selector Tabs (1..8)
+              SizedBox(
+                height: 50,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: 8,
+                  itemBuilder: (context, wIdx) {
+                    final int wNum = wIdx + 1;
+                    final bool isSel = wNum == _selectedWorld;
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: ChoiceChip(
+                        label: Text(
+                          'DÜNYA $wNum',
+                          style: TextStyle(
+                            color: isSel ? Colors.black : Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 13,
+                          ),
+                        ),
+                        selected: isSel,
+                        selectedColor: AppColors.coinGold,
+                        backgroundColor: Colors.white12,
+                        side: BorderSide(
+                          color: isSel
+                              ? AppColors.coinGold
+                              : Colors.white.withValues(alpha: 0.25),
+                          width: 2,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        onSelected: (_) {
+                          setState(() {
+                            _selectedWorld = wNum;
+                          });
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // 4 Stages in Selected World
               Expanded(
                 child: ListView.builder(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  itemCount: levels.length,
+                  itemCount: worldLevels.length,
                   itemBuilder: (context, i) {
-                    final lvl = levels[i];
+                    final globalIdx = startIdx + i;
+                    final lvl = worldLevels[i];
                     final rec =
-                        widget.saveManager.data.levels[i] ?? LevelRecord();
+                        widget.saveManager.data.levels[globalIdx] ?? LevelRecord();
+
                     return Container(
-                      margin: const EdgeInsets.only(bottom: 16),
+                      margin: const EdgeInsets.only(bottom: 14),
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [lvl.theme.skyTop, lvl.theme.skyBottom],
@@ -104,12 +159,12 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                         ],
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.all(18),
+                        padding: const EdgeInsets.all(16),
                         child: Row(
                           children: [
                             Container(
-                              width: 64,
-                              height: 64,
+                              width: 60,
+                              height: 60,
                               decoration: BoxDecoration(
                                 color: Colors.black.withValues(alpha: 0.35),
                                 borderRadius: BorderRadius.circular(16),
@@ -126,7 +181,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 16),
+                            const SizedBox(width: 14),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +193,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                                           lvl.name,
                                           style: const TextStyle(
                                             color: Colors.white,
-                                            fontSize: 18,
+                                            fontSize: 16,
                                             fontWeight: FontWeight.w900,
                                             shadows: [
                                               Shadow(
@@ -160,9 +215,11 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                                             borderRadius:
                                                 BorderRadius.circular(10),
                                           ),
-                                          child: const Text(
-                                            'BOSS',
-                                            style: TextStyle(
+                                          child: Text(
+                                            lvl.code == '8-4'
+                                                ? 'REAL BOWSER'
+                                                : 'BOSS',
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 10,
                                               fontWeight: FontWeight.w900,
@@ -177,17 +234,17 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                                     'Rekord: ${rec.bestScore}  •  Sikkə: ${rec.bestCoins}',
                                     style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 13,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
-                                  const SizedBox(height: 6),
+                                  const SizedBox(height: 4),
                                   Row(
                                     children: List.generate(
                                       3,
                                       (s) => Icon(
                                         Icons.star_rounded,
-                                        size: 22,
+                                        size: 20,
                                         color: s < rec.stars
                                             ? AppColors.coinGold
                                             : Colors.white38,
@@ -197,18 +254,18 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 8),
                             ArcadeButton(
-                              key: Key('play_world_$i'),
+                              key: Key('play_world_$globalIdx'),
                               label: 'OYNA',
                               icon: Icons.play_arrow_rounded,
-                              height: 46,
-                              fontSize: 14,
+                              height: 44,
+                              fontSize: 13,
                               onPressed: () async {
                                 await Navigator.of(context).push(
                                   MaterialPageRoute(
                                     builder: (_) => GameScreen(
-                                      initialLevelIndex: i,
+                                      initialLevelIndex: globalIdx,
                                       saveManager: widget.saveManager,
                                       soundManager: widget.soundManager,
                                     ),

@@ -201,13 +201,14 @@ class WavSynthesizer {
 
   /// Generates a bright, loopable 8-bit chiptune melody + triangle bassline.
   static Uint8List bgmForWorld(int worldIndex) {
-    // Distinct upbeat chord progressions per world (loopable ~6.4 seconds).
+    // Stage type in 4-level cycle (0: Overworld, 1: Underground/Water, 2: Athletic, 3: Castle)
+    final int stageType = worldIndex % 4;
     final List<double> leadNotes;
     final List<double> bassNotes;
     final double stepSec;
 
-    if (worldIndex == 0) {
-      // World 1-1: Bright C-major adventure theme
+    if (stageType == 0) {
+      // Overworld: Bright C-major adventure theme
       stepSec = 0.16;
       leadNotes = [
         659.25, 659.25, 0, 659.25, 0, 523.25, 659.25, 0,
@@ -221,8 +222,8 @@ class WavSynthesizer {
         130.81, 0, 196.00, 0, 164.81, 0, 130.81, 0,
         174.61, 0, 196.00, 0, 220.00, 0, 196.00, 0,
       ];
-    } else if (worldIndex == 1) {
-      // World 1-2: Crystal Skyway synth-pop groove
+    } else if (stageType == 1 || stageType == 2) {
+      // Underground / Athletic: Crystal Skyway synth-pop groove
       stepSec = 0.15;
       leadNotes = [
         587.33, 0, 739.99, 880.00, 0, 739.99, 587.33, 0,
@@ -237,7 +238,7 @@ class WavSynthesizer {
         220.00, 0, 196.00, 0, 146.83, 0, 146.83, 0,
       ];
     } else {
-      // World 1-3: Starlight Fortress energetic boss/castle march
+      // Castle / Boss: Starlight Fortress energetic boss/castle march
       stepSec = 0.14;
       leadNotes = [
         440.00, 523.25, 659.25, 440.00, 587.33, 659.25, 783.99, 0,

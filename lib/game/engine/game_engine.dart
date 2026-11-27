@@ -23,6 +23,8 @@ class GameEngine extends ChangeNotifier {
   List<FireballEntity> fireballs = [];
   List<MovingPlatform> platforms = [];
   List<SpringPad> springs = [];
+  List<FireBar> fireBars = [];
+  List<HammerProjectile> hammerProjectiles = [];
   List<TileBump> tileBumps = [];
   List<Particle> particles = [];
   List<FloatingText> floatingTexts = [];
@@ -65,11 +67,44 @@ class GameEngine extends ChangeNotifier {
     }
 
     player = PlayerState(x: level.spawnX, y: level.spawnY);
-    enemies = level.enemies;
-    items = level.coins;
+    player.inWater = level.variant == LevelVariant.water;
+    enemies = level.enemies.map((e) => EnemyEntity(
+      id: e.id,
+      type: e.type,
+      x: e.x,
+      y: e.y,
+      vx: e.vx,
+      vy: e.vy,
+      width: e.width,
+      height: e.height,
+      hp: e.hp,
+      maxHp: e.maxHp,
+      hasWings: e.hasWings,
+    )).toList();
+    items = level.coins.map((c) => ItemEntity(
+      id: c.id,
+      type: c.type,
+      x: c.x,
+      y: c.y,
+      vx: c.vx,
+      vy: c.vy,
+      width: c.width,
+      height: c.height,
+      emergeOffset: c.emergeOffset,
+      floatingCoin: c.floatingCoin,
+    )).toList();
     fireballs = [];
     platforms = level.platforms;
     springs = level.springs;
+    fireBars = level.fireBars.map((fb) => FireBar(
+      centerX: fb.centerX,
+      centerY: fb.centerY,
+      length: fb.length,
+      speed: fb.speed,
+      angle: fb.angle,
+      ballCount: fb.ballCount,
+    )).toList();
+    hammerProjectiles = [];
     tileBumps = [];
     particles = [];
     floatingTexts = [];
@@ -98,11 +133,31 @@ class GameEngine extends ChangeNotifier {
   void respawnAtCheckpoint() {
     final fresh = LevelBuilder.buildLevel(currentLevelIndex);
     grid = fresh.grid.map((row) => List<TileType>.from(row)).toList();
-    // Preserve collected coins if needed, or fresh enemies for clean fairness
-    enemies = fresh.enemies;
+    enemies = fresh.enemies.map((e) => EnemyEntity(
+      id: e.id,
+      type: e.type,
+      x: e.x,
+      y: e.y,
+      vx: e.vx,
+      vy: e.vy,
+      width: e.width,
+      height: e.height,
+      hp: e.hp,
+      maxHp: e.maxHp,
+      hasWings: e.hasWings,
+    )).toList();
     fireballs = [];
+    hammerProjectiles = [];
     platforms = fresh.platforms;
     springs = fresh.springs;
+    fireBars = fresh.fireBars.map((fb) => FireBar(
+      centerX: fb.centerX,
+      centerY: fb.centerY,
+      length: fb.length,
+      speed: fb.speed,
+      angle: fb.angle,
+      ballCount: fb.ballCount,
+    )).toList();
     tileBumps = [];
     particles = [];
     floatingTexts = [];
@@ -110,6 +165,7 @@ class GameEngine extends ChangeNotifier {
     final double sx = checkpointReached ? level.checkpointX : level.spawnX;
     final double sy = checkpointReached ? level.checkpointY : level.spawnY;
     player = PlayerState(x: sx, y: sy);
+    player.inWater = level.variant == LevelVariant.water;
     player.invulnerableTimer = 1.6;
     timeLeft = level.timeLimit.toDouble();
     bossDefeated = !level.hasBoss;
@@ -145,14 +201,12 @@ class GameEngine extends ChangeNotifier {
       camera.viewHeight = GamePhysics.worldHeight;
       camera.viewWidth = camera.viewHeight * aspect;
     } else {
-      // Portrait responsive fit: keep at least 15 tiles visible horizontally
       camera.viewWidth = 480.0;
       camera.viewHeight = camera.viewWidth / aspect;
     }
     _clampCamera();
   }
 
-  /// Deterministic frame step. Clamps dt to avoid tunneling spikes.
   void update(double rawDt) {
     final double dt = rawDt.clamp(0.0, 0.033);
     if (dt <= 0) return;
@@ -201,7 +255,6 @@ class GameEngine extends ChangeNotifier {
       return;
     }
 
-    // Countdown timer
     timeLeft = math.max(0.0, timeLeft - dt);
     if (timeLeft <= 0) {
       _killPlayer();
@@ -212,6 +265,8 @@ class GameEngine extends ChangeNotifier {
 
     _updatePlatforms(dt);
     _updateSprings(dt);
+    _updateFireBars(dt);
+    _updateHammerProjectiles(dt);
     _updateTileBumps(dt);
     _updatePlayer(dt);
     _updateItems(dt);
@@ -237,7 +292,6 @@ class GameEngine extends ChangeNotifier {
         p.progress = 0.0;
         p.dir = 1;
       }
-      // Smooth sine easing at endpoints
       final double eased = 0.5 - 0.5 * math.cos(p.progress * math.pi);
       p.x = p.startX + (p.endX - p.startX) * eased;
       p.y = p.startY + (p.endY - p.startY) * eased;
@@ -254,6 +308,56 @@ class GameEngine extends ChangeNotifier {
     }
   }
 
+  void _updateFireBars(double dt) {
+    for (final fb in fireBars) {
+      fb.angle += fb.speed * dt;
+      final double segLen = fb.length / fb.ballCount;
+      for (int i = 1; i <= fb.ballCount; i++) {
+        final double dist = i * segLen;
+        final double bx = fb.centerX + math.cos(fb.angle) * dist;
+        final double by = fb.centerY + math.sin(fb.angle) * dist;
+        final Rect ballRect = Rect.fromCircle(center: Offset(bx, by), radius: 6.5);
+
+        if (player.rect.overlaps(ballRect)) {
+          if (player.starTimer <= 0 &&
+              player.invulnerableTimer <= 0 &&
+              player.dashTimer <= 0) {
+            _hurtPlayer();
+          }
+        }
+      }
+    }
+  }
+
+  void _updateHammerProjectiles(double dt) {
+    for (int i = hammerProjectiles.length - 1; i >= 0; i--) {
+      final h = hammerProjectiles[i];
+      if (!h.active) {
+        hammerProjectiles.removeAt(i);
+        continue;
+      }
+      h.life -= dt;
+      h.animTimer += dt * 10;
+      h.vy += GamePhysics.gravity * 0.7 * dt;
+      h.x += h.vx * dt;
+      h.y += h.vy * dt;
+
+      if (h.life <= 0 || h.y > GamePhysics.worldHeight + 48) {
+        h.active = false;
+        continue;
+      }
+
+      if (player.rect.overlaps(h.rect)) {
+        if (player.starTimer <= 0 &&
+            player.invulnerableTimer <= 0 &&
+            player.dashTimer <= 0) {
+          h.active = false;
+          _hurtPlayer();
+        }
+      }
+    }
+  }
+
   void _updateTileBumps(double dt) {
     for (int i = tileBumps.length - 1; i >= 0; i--) {
       tileBumps[i].timer -= dt;
@@ -264,7 +368,9 @@ class GameEngine extends ChangeNotifier {
   }
 
   void _updatePlayer(double dt) {
-    // Timers
+    final bool isWater = level.variant == LevelVariant.water;
+    player.inWater = isWater;
+
     if (player.coyoteTimer > 0) player.coyoteTimer -= dt;
     if (player.jumpBufferTimer > 0) player.jumpBufferTimer -= dt;
     if (player.invulnerableTimer > 0) player.invulnerableTimer -= dt;
@@ -279,11 +385,9 @@ class GameEngine extends ChangeNotifier {
     }
     player.feverMeter = math.max(0.0, player.feverMeter - dt * 0.06);
 
-    // Relax squash-stretch back to 1.0
     player.squashX += (1.0 - player.squashX) * (dt * 14).clamp(0.0, 1.0);
     player.squashY += (1.0 - player.squashY) * (dt * 14).clamp(0.0, 1.0);
 
-    // Update afterimages
     for (int i = player.afterimages.length - 1; i >= 0; i--) {
       player.afterimages[i].life -= dt;
       if (player.afterimages[i].life <= 0) {
@@ -291,31 +395,29 @@ class GameEngine extends ChangeNotifier {
       }
     }
 
-    // Crouch / Ground Pound
     final bool wasCrouching = player.crouching;
     player.crouching = input.down && player.onGround && player.power != PowerState.small;
     if (player.crouching && !wasCrouching) {
-      player.y += 16.0; // Keep feet planted when height drops 46 -> 30
+      player.y += 16.0;
     } else if (!player.crouching && wasCrouching) {
       player.y -= 16.0;
       if (_collidesWithSolidTiles(player.rect)) {
-        // Not enough headroom; stay crouching
         player.crouching = true;
         player.y += 16.0;
       }
     }
 
-    if (input.down && !player.onGround && !player.groundPounding && player.dashTimer <= 0) {
+    if (input.down && !player.onGround && !player.groundPounding && player.dashTimer <= 0 && !isWater) {
       player.groundPounding = true;
       player.vx *= 0.2;
       player.vy = 540.0;
     }
 
-    // Air Dash trigger
     if (input.dashPressedThisFrame &&
         player.dashTimer <= 0 &&
         player.dashCooldownTimer <= 0 &&
-        (player.onGround || player.airDashAvailable)) {
+        (player.onGround || player.airDashAvailable) &&
+        !isWater) {
       player.dashTimer = GamePhysics.dashDuration;
       player.dashCooldownTimer = GamePhysics.dashCooldown;
       if (!player.onGround) {
@@ -335,7 +437,6 @@ class GameEngine extends ChangeNotifier {
       );
     }
 
-    // Fireball trigger
     if (input.firePressedThisFrame &&
         player.power == PowerState.fire &&
         player.fireCooldown <= 0) {
@@ -352,12 +453,36 @@ class GameEngine extends ChangeNotifier {
       }
     }
 
-    // Jump buffering
     if (input.jumpPressedThisFrame) {
       player.jumpBufferTimer = GamePhysics.jumpBufferDuration;
     }
 
-    if (player.dashTimer > 0) {
+    if (isWater) {
+      // WATER SWIMMING
+      final double maxWaterSpeed = input.runHeld ? 190.0 : GamePhysics.waterWalkSpeed;
+      if (input.left && !input.right) {
+        player.facing = -1;
+        player.vx = math.max(-maxWaterSpeed, player.vx - 800.0 * dt);
+      } else if (input.right && !input.left) {
+        player.facing = 1;
+        player.vx = math.min(maxWaterSpeed, player.vx + 800.0 * dt);
+      } else {
+        final double decel = 600.0 * dt;
+        if (player.vx.abs() <= decel) {
+          player.vx = 0;
+        } else {
+          player.vx -= player.vx.sign * decel;
+        }
+      }
+
+      if (input.jumpPressedThisFrame) {
+        player.vy = GamePhysics.waterSwimVelocity;
+        player.swimAnimTimer = 0.3;
+        sound.playSfx('jump');
+      }
+      player.vy = math.min(GamePhysics.waterMaxFallSpeed, player.vy + GamePhysics.waterGravity * dt);
+      if (player.swimAnimTimer > 0) player.swimAnimTimer -= dt;
+    } else if (player.dashTimer > 0) {
       player.dashTimer -= dt;
       player.vx = player.facing * GamePhysics.dashSpeed;
       player.vy = 0;
@@ -373,7 +498,7 @@ class GameEngine extends ChangeNotifier {
             : const Color(0xFF00F5D4),
       ));
     } else {
-      // Horizontal movement
+      // REGULAR OVERWORLD MOVEMENT
       final double maxSpeed =
           input.runHeld ? GamePhysics.runSpeed : GamePhysics.walkSpeed;
       final double accel =
@@ -388,7 +513,6 @@ class GameEngine extends ChangeNotifier {
         player.vx += accel * dt;
         if (player.vx > maxSpeed) player.vx = maxSpeed;
       } else {
-        // Smooth friction deceleration
         final double decel =
             (player.onGround ? GamePhysics.groundFriction : 450.0) * dt;
         if (player.vx.abs() <= decel) {
@@ -398,7 +522,7 @@ class GameEngine extends ChangeNotifier {
         }
       }
 
-      // Execute Jump (supports Coyote Time + Jump Buffer)
+      // Enhanced Jump (jumpVelocity = -700 for high jumps)
       if (player.jumpBufferTimer > 0 &&
           (player.onGround || player.coyoteTimer > 0)) {
         player.vy = GamePhysics.jumpVelocity;
@@ -417,19 +541,17 @@ class GameEngine extends ChangeNotifier {
         );
       }
 
-      // Variable jump height (cut upward velocity when jump released early)
-      if (!input.jumpHeld && player.vy < -210.0) {
-        player.vy += GamePhysics.gravity * 1.45 * dt;
+      // Variable jump height
+      if (!input.jumpHeld && player.vy < -240.0) {
+        player.vy += GamePhysics.gravity * 1.5 * dt;
       }
 
-      // Gravity
       final double grav = player.groundPounding
           ? GamePhysics.gravity * 2.1
           : GamePhysics.gravity;
       player.vy = math.min(GamePhysics.maxFallSpeed, player.vy + grav * dt);
     }
 
-    // Move & collide X
     player.x += player.vx * dt;
     if (player.x < 0) {
       player.x = 0;
@@ -440,7 +562,6 @@ class GameEngine extends ChangeNotifier {
     }
     _resolveHorizontalTileCollisions();
 
-    // Move & collide Y
     final bool wasOnGround = player.onGround;
     player.onGround = false;
     player.y += player.vy * dt;
@@ -473,7 +594,6 @@ class GameEngine extends ChangeNotifier {
       player.walkAnimTimer = 0;
     }
 
-    // Hazard checks: Lava or falling below world
     if (_touchesLava(player.rect) || player.y > GamePhysics.worldHeight + 48) {
       _killPlayer();
     }
@@ -523,7 +643,12 @@ class GameEngine extends ChangeNotifier {
 
     for (int row = topRow; row <= bottomRow; row++) {
       for (int col = leftCol; col <= rightCol; col++) {
-        if (!grid[row][col].isSolid) continue;
+        final tile = grid[row][col];
+        if (tile == TileType.axe) {
+          _triggerAxeVictory();
+          continue;
+        }
+        if (!tile.isSolid) continue;
         final Rect tileRect = Rect.fromLTWH(col * ts, row * ts, ts, ts);
         if (!player.rect.overlaps(tileRect)) continue;
         if (player.vx > 0) {
@@ -549,6 +674,10 @@ class GameEngine extends ChangeNotifier {
     for (int row = topRow; row <= bottomRow; row++) {
       for (int col = leftCol; col <= rightCol; col++) {
         final tile = grid[row][col];
+        if (tile == TileType.axe) {
+          _triggerAxeVictory();
+          continue;
+        }
         if (!tile.isSolid) continue;
         final Rect tileRect = Rect.fromLTWH(col * ts, row * ts, ts, ts);
         if (!player.rect.overlaps(tileRect)) continue;
@@ -560,7 +689,6 @@ class GameEngine extends ChangeNotifier {
         } else if (player.vy < 0) {
           player.y = tileRect.bottom;
           player.vy = 20.0;
-          // Hit block with head! Choose the column closest to player's horizontal center.
           final double centerX = player.x + player.width / 2;
           final int hitCol = (centerX / ts).floor().clamp(0, level.cols - 1);
           if (grid[row][hitCol].isSolid) {
@@ -574,13 +702,36 @@ class GameEngine extends ChangeNotifier {
     }
   }
 
+  void _triggerAxeVictory() {
+    if (bossDefeated && status == GameStatus.levelClear) return;
+    bossDefeated = true;
+    for (final e in enemies) {
+      if (e.type == EnemyType.bowser || e.type == EnemyType.bossRex) {
+        e.alive = false;
+      }
+    }
+    status = GameStatus.levelClear;
+    lastTimeBonus = timeLeft.round() * 10;
+    score += lastTimeBonus + 5000;
+    lastStarsEarned = 1 +
+        (coins >= 12 ? 1 : 0) +
+        (timeLeft >= level.timeLimit * 0.35 ? 1 : 0);
+
+    sound.stopBgm();
+    sound.playSfx('win');
+    camera.triggerShake(9.0, 0.4);
+    _addScore(5000, player.x, player.y - 20, const Color(0xFFFFD60A));
+    _spawnBurst(player.x, player.y, const Color(0xFFFFD60A), count: 35);
+
+    onLevelCleared?.call(currentLevelIndex, score, coins, lastStarsEarned);
+  }
+
   void _hitBlockFromBelow(int col, int row) {
     final TileType tile = grid[row][col];
     const double ts = GamePhysics.tileSize;
     final double bx = col * ts;
     final double by = row * ts;
 
-    // Damage enemies standing right above this block
     final Rect above = Rect.fromLTWH(bx - 2, by - 14, ts + 4, 16);
     for (final e in enemies) {
       if (e.alive && !e.squished && e.type != EnemyType.piranha && e.rect.overlaps(above)) {
@@ -630,7 +781,7 @@ class GameEngine extends ChangeNotifier {
         ));
         sound.playSfx('powerup');
       }
-    } else if (tile == TileType.brick) {
+    } else if (tile == TileType.brick || tile == TileType.undergroundBrick || tile == TileType.castleStone) {
       if (player.power != PowerState.small) {
         grid[row][col] = TileType.empty;
         sound.playSfx('brick');
@@ -710,7 +861,6 @@ class GameEngine extends ChangeNotifier {
             item.type == ItemType.starman) {
           item.vy = math.min(GamePhysics.maxFallSpeed, item.vy + GamePhysics.gravity * dt);
           item.x += item.vx * dt;
-          // Bounce horizontally on solid walls
           final int checkCol = item.vx >= 0
               ? ((item.x + item.width) / ts).floor()
               : (item.x / ts).floor();
@@ -804,17 +954,16 @@ class GameEngine extends ChangeNotifier {
         continue;
       }
 
-      // Only activate enemies near camera (except Boss / active shells)
       if (!e.shellMoving &&
           e.type != EnemyType.bossRex &&
-          (e.x < camera.x - 160 || e.x > camera.x + camera.viewWidth + 220)) {
+          e.type != EnemyType.bowser &&
+          (e.x < camera.x - 180 || e.x > camera.x + camera.viewWidth + 240)) {
         continue;
       }
 
       if (e.type == EnemyType.piranha) {
         e.phaseTimer += dt;
         final double cycle = e.phaseTimer % 3.4;
-        // Pause emergence if player stands directly next to pipe
         final bool playerClose = (player.x - e.originX).abs() < 36;
         double offsetY = 0;
         if (cycle < 1.1) {
@@ -825,14 +974,100 @@ class GameEngine extends ChangeNotifier {
           offsetY = ((cycle - 2.2) / 1.2).clamp(0.0, 1.0) * 32.0;
         }
         e.y = e.originY + offsetY;
-      } else if (e.type == EnemyType.bossRex) {
-        _updateBossRex(e, dt);
+      } else if (e.type == EnemyType.podoboo) {
+        // Podoboo jumps straight up and falls back
+        e.phaseTimer += dt;
+        e.vy += GamePhysics.gravity * 0.8 * dt;
+        e.y += e.vy * dt;
+        if (e.y > e.originY + 16) {
+          e.y = e.originY + 16;
+          if (e.phaseTimer % 2.5 < dt) {
+            e.vy = -620.0; // Launch out of lava
+          }
+        }
+      } else if (e.type == EnemyType.lakitu) {
+        // Lakitu flies at top of screen, tracking player
+        final double targetX = player.x + (player.facing * 40.0);
+        e.x += (targetX - e.x) * (dt * 1.5);
+        e.y = 2.5 * ts + math.sin(e.animTimer * 3) * 8.0;
+
+        e.throwTimer += dt;
+        if (e.throwTimer > 3.2) {
+          e.throwTimer = 0;
+          enemies.add(EnemyEntity(
+            id: 'spiny_drop_${e.x.toInt()}_${elapsedTime.toInt()}',
+            type: EnemyType.spiny,
+            x: e.x,
+            y: e.y + 16,
+            vx: player.x < e.x ? -60 : 60,
+            vy: -120.0,
+          ));
+        }
+      } else if (e.type == EnemyType.hammerBro) {
+        // Hammer bro hops and throws hammers
+        e.jumpTimer += dt;
+        e.throwTimer += dt;
+        e.facing = player.x < e.x ? -1 : 1;
+
+        if (e.throwTimer > 1.8) {
+          e.throwTimer = 0;
+          hammerProjectiles.add(HammerProjectile(
+            x: e.x + (e.facing > 0 ? e.width : 0),
+            y: e.y + 4,
+            vx: e.facing * (160.0 + _rng.nextDouble() * 60.0),
+            vy: -320.0,
+          ));
+        }
+
+        if (e.jumpTimer > 2.8) {
+          e.jumpTimer = 0;
+          e.vy = -400.0;
+        }
+        e.vy = math.min(GamePhysics.maxFallSpeed, e.vy + GamePhysics.gravity * dt);
+        e.y += e.vy * dt;
+        final int footRow = ((e.y + e.height) / ts).floor();
+        final int lCol = (e.x / ts).floor().clamp(0, level.cols - 1);
+        if (footRow >= 0 && footRow < LevelBuilder.rows && grid[footRow][lCol].isSolid) {
+          e.y = footRow * ts - e.height;
+          e.vy = 0;
+        }
+      } else if (e.type == EnemyType.blooper) {
+        // Blooper pulses in water/air toward player
+        e.phaseTimer += dt;
+        if (e.phaseTimer % 2.0 < 0.6) {
+          e.vy = -120.0;
+          e.vx = player.x < e.x ? -70 : 70;
+        } else {
+          e.vy = 60.0;
+          e.vx *= 0.95;
+        }
+        e.x += e.vx * dt;
+        e.y += e.vy * dt;
+      } else if (e.type == EnemyType.cheepCheep) {
+        // Cheep cheep swims horizontally
+        e.x += e.vx * dt;
+        e.y += math.sin(e.animTimer * 4) * 1.5;
+      } else if (e.type == EnemyType.bulletBill) {
+        // Direct horizontal flight
+        e.x += e.vx * dt;
+      } else if (e.type == EnemyType.koopaParatroopa) {
+        // Paratroopa bounces high
+        e.vy = math.min(GamePhysics.maxFallSpeed, e.vy + GamePhysics.gravity * 0.7 * dt);
+        e.x += e.vx * dt;
+        e.y += e.vy * dt;
+        final int footRow = ((e.y + e.height) / ts).floor();
+        final int lCol = (e.x / ts).floor().clamp(0, level.cols - 1);
+        if (footRow >= 0 && footRow < LevelBuilder.rows && grid[footRow][lCol].isSolid) {
+          e.y = footRow * ts - e.height;
+          e.vy = -450.0; // Bounce back up!
+        }
+      } else if (e.type == EnemyType.bossRex || e.type == EnemyType.bowser) {
+        _updateBowser(e, dt);
       } else {
-        // Standard walking or sliding shell physics
+        // Standard walker / sliding shell
         e.vy = math.min(GamePhysics.maxFallSpeed, e.vy + GamePhysics.gravity * dt);
         e.x += e.vx * dt;
 
-        // Wall collision for enemy
         final int wallCol = e.vx >= 0
             ? ((e.x + e.width) / ts).floor()
             : (e.x / ts).floor();
@@ -854,7 +1089,6 @@ class GameEngine extends ChangeNotifier {
           e.x += e.vx * dt * 2;
         }
 
-        // Ledge turn-around for Red Koopa (unless sliding shell)
         if (e.type == EnemyType.koopaRed && !e.isShell) {
           final int aheadCol = ((e.vx > 0 ? e.x + e.width + 2 : e.x - 2) / ts)
               .floor()
@@ -882,13 +1116,13 @@ class GameEngine extends ChangeNotifier {
           e.alive = false;
         }
 
-        // Sliding shell hits other enemies!
         if (e.shellMoving) {
           for (final other in enemies) {
             if (other != e &&
                 other.alive &&
                 !other.squished &&
                 other.type != EnemyType.bossRex &&
+                other.type != EnemyType.bowser &&
                 e.rect.overlaps(other.rect)) {
               _defeatEnemy(other, bouncePlayer: false, basePoints: 200);
             }
@@ -896,17 +1130,16 @@ class GameEngine extends ChangeNotifier {
         }
       }
 
-      // Check collision with Player
       if (e.alive && !e.squished && player.rect.overlaps(e.rect)) {
         _handlePlayerEnemyCollision(e);
       }
     }
   }
 
-  void _updateBossRex(EnemyEntity boss, double dt) {
+  void _updateBowser(EnemyEntity boss, double dt) {
     const double ts = GamePhysics.tileSize;
-    final double arenaMinX = 95.5 * ts;
-    final double arenaMaxX = 119.5 * ts - boss.width;
+    final double arenaMinX = (level.cols - 25) * ts;
+    final double arenaMaxX = (level.cols - 7) * ts - boss.width;
 
     boss.vy = math.min(GamePhysics.maxFallSpeed, boss.vy + GamePhysics.gravity * dt);
     boss.x += boss.vx * dt;
@@ -925,32 +1158,41 @@ class GameEngine extends ChangeNotifier {
       boss.vy = 0;
     }
 
-    // Periodic leap + fireball breath when player is in arena
-    if (player.x > 91 * ts) {
+    if (player.x > arenaMinX - 8 * ts) {
       boss.attackCooldown -= dt;
       if (boss.attackCooldown <= 0) {
-        boss.attackCooldown = boss.hp <= 2 ? 1.35 : 1.9;
-        // Jump towards player occasionally
+        boss.attackCooldown = boss.hp <= 2 ? 1.2 : 1.8;
         if (boss.y >= floorY - 1) {
-          boss.vy = -420.0;
+          boss.vy = -440.0;
         }
         final int dir = player.x < boss.x ? -1 : 1;
-        boss.vx = dir * (boss.hp <= 2 ? 120.0 : 85.0);
+        boss.vx = dir * (boss.hp <= 2 ? 110.0 : 80.0);
+
         fireballs.add(FireballEntity(
           x: boss.x + (dir > 0 ? boss.width : 0),
           y: boss.y + 18,
-          vx: dir * 240.0,
+          vx: dir * 260.0,
           vy: -40.0,
           fromBoss: true,
         ));
+
+        // In later worlds (5-8), Bowser also tosses hammers!
+        final int worldNum = (currentLevelIndex ~/ 4) + 1;
+        if (worldNum >= 5) {
+          hammerProjectiles.add(HammerProjectile(
+            x: boss.x + 20,
+            y: boss.y + 10,
+            vx: dir * (170.0 + _rng.nextDouble() * 50),
+            vy: -350.0,
+          ));
+        }
       }
     }
   }
 
   void _handlePlayerEnemyCollision(EnemyEntity e) {
-    // Starman or active Air Dash crushes normal enemies!
     if (player.starTimer > 0) {
-      if (e.type == EnemyType.bossRex) {
+      if (e.type == EnemyType.bossRex || e.type == EnemyType.bowser) {
         _damageBoss(e);
       } else {
         _defeatEnemy(e, bouncePlayer: false, basePoints: 200);
@@ -958,7 +1200,6 @@ class GameEngine extends ChangeNotifier {
       return;
     }
 
-    // Stationary shell can be kicked horizontally
     if (e.isShell && !e.shellMoving) {
       final int kickDir =
           (player.x + player.width / 2) < (e.x + e.width / 2) ? 1 : -1;
@@ -970,19 +1211,29 @@ class GameEngine extends ChangeNotifier {
       return;
     }
 
-    // Check stomp from above (valid for non-spiny & non-piranha)
+    // Check stomp
     final double playerPrevBottom = player.y + player.height - player.vy * 0.016;
     final bool isStomp = player.vy > 0 &&
         playerPrevBottom <= e.y + e.height * 0.62 &&
         e.type != EnemyType.piranha &&
-        e.type != EnemyType.spiny;
+        e.type != EnemyType.spiny &&
+        e.type != EnemyType.podoboo;
 
     if (isStomp) {
-      if (e.type == EnemyType.bossRex) {
+      if (e.type == EnemyType.bossRex || e.type == EnemyType.bowser) {
         player.vy = GamePhysics.stompBounceVelocity * 1.1;
         player.airDashAvailable = true;
         _damageBoss(e);
-      } else if ((e.type == EnemyType.koopaGreen || e.type == EnemyType.koopaRed) &&
+      } else if (e.type == EnemyType.koopaParatroopa) {
+        // Lose wings and fall down as regular Koopa
+        e.hasWings = false;
+        player.vy = GamePhysics.stompBounceVelocity;
+        player.airDashAvailable = true;
+        sound.playSfx('stomp');
+        _registerComboAndScore(e.x + e.width / 2, e.y, 100);
+      } else if ((e.type == EnemyType.koopaGreen ||
+              e.type == EnemyType.koopaRed ||
+              e.type == EnemyType.buzzyBeetle) &&
           !e.isShell) {
         e.isShell = true;
         e.shellMoving = false;
@@ -997,7 +1248,6 @@ class GameEngine extends ChangeNotifier {
       return;
     }
 
-    // Otherwise hurt player
     if (player.invulnerableTimer <= 0 && player.dashTimer <= 0) {
       _hurtPlayer();
     }
@@ -1030,7 +1280,7 @@ class GameEngine extends ChangeNotifier {
       floatingTexts.add(FloatingText(
         x: boss.x,
         y: boss.y - 14,
-        text: 'BOSS DEFEATED!',
+        text: 'BOUZER MƏĞLUB EDİLDİ!',
         color: const Color(0xFF00F5D4),
       ));
     } else {
@@ -1103,7 +1353,6 @@ class GameEngine extends ChangeNotifier {
       f.x += f.vx * dt;
       f.y += f.vy * dt;
 
-      // Tile collision
       final int col = (f.x / ts).floor();
       final int row = (f.y / ts).floor();
       if (col < 0 ||
@@ -1115,7 +1364,6 @@ class GameEngine extends ChangeNotifier {
       }
       if (grid[row][col].isSolid) {
         if (!f.fromBoss && f.vy > 0 && row > 0 && !grid[row - 1][col].isSolid) {
-          // Bounce along ground
           f.y = row * ts - f.radius;
           f.vy = -270.0;
         } else {
@@ -1137,7 +1385,11 @@ class GameEngine extends ChangeNotifier {
         for (final e in enemies) {
           if (e.alive && !e.squished && f.rect.overlaps(e.rect)) {
             f.active = false;
-            if (e.type == EnemyType.bossRex) {
+            if (e.type == EnemyType.buzzyBeetle) {
+              // Buzzy Beetle is FIREPROOF! Fireball clinks off
+              sound.playSfx('stomp');
+              _spawnBurst(f.x, f.y, const Color(0xFF888888), count: 4);
+            } else if (e.type == EnemyType.bossRex || e.type == EnemyType.bowser) {
               _damageBoss(e);
             } else {
               _defeatEnemy(e, bouncePlayer: false, basePoints: 200);
@@ -1302,7 +1554,6 @@ class GameEngine extends ChangeNotifier {
   }
 
   void _updateCamera(double dt) {
-    // Look-ahead horizontally in facing direction
     final double lookAhead = player.facing * 60.0;
     final double targetX =
         player.x + player.width / 2 + lookAhead - camera.viewWidth * 0.42;
